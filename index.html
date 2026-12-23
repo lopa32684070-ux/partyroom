@@ -124,7 +124,9 @@ if(w.PR_LITE)de.className+=' lite';
     if(!pc.PR_visto){pc.PR_visto=true;pc.addEventListener('iceconnectionstatechange',function(){diz('Ligação com celular: '+pc.iceConnectionState)})}
     diz('Celular chamando…');
     var sdp=limpa(desc.sdp);
-    var r=tenta(sdp).catch(function(){return tenta(antigo(sdp))}).then(function(){diz('Pedido aceito, ligando…')},function(e){diz('TV recusou o pedido: '+(e&&e.message||e));throw e});
+    var v=+(navigator.userAgent.match(/Chrome\/(\d+)/)||[0,999])[1];
+    var velho=v<70&&desc.type==='offer',um=velho?antigo(sdp):sdp,dois=velho?sdp:antigo(sdp);
+    var r=tenta(um).catch(function(){return tenta(dois)}).then(function(){diz('Pedido aceito, ligando…')},function(e){diz('TV recusou o pedido: '+(e&&e.message||e));throw e});
     if(ok)r.then(ok,falha);
     return r;
   };
