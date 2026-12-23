@@ -103,6 +103,32 @@ var legacy=false;try{new Function('var a={};return a?.b??1')}catch(e){legacy=tru
 var box=/MXQ|TV ?BOX|Android ?TV|SmartTV|Amlogic|AFT[A-Z]/i.test(navigator.userAgent)||/[?&]lite\b/.test(location.search);
 w.PR_LEGACY=legacy;w.PR_LITE=legacy||box;
 if(w.PR_LITE)de.className+=' lite';
+/* TV antiga: adapta o pedido de conexão (SDP) de celulares novos e mostra as etapas */
+(function(){
+  var P=w.RTCPeerConnection;if(!w.PR_LITE||!P||!P.prototype.setRemoteDescription)return;
+  function diz(t){var n=d.getElementById('net');if(n)n.textContent=t}
+  function limpa(x){return x.replace(/a=extmap-allow-mixed\r?\n/g,'')}
+  function antigo(x){
+    var port=(x.match(/a=sctp-port:(\d+)/)||[0,5000])[1];
+    return x.replace(/m=application (\d+) UDP\/DTLS\/SCTP webrtc-datachannel/,'m=application $1 DTLS/SCTP '+port)
+      .replace(/a=sctp-port:\d+/,'a=sctpmap:'+port+' webrtc-datachannel 1024').replace(/a=max-message-size:\d+\r?\n/,'');
+  }
+  w.PR_sdp={limpa:limpa,antigo:antigo};
+  var orig=P.prototype.setRemoteDescription;
+  P.prototype.setRemoteDescription=function(desc,ok,falha){
+    var pc=this;
+    function tenta(sdp){return new Promise(function(res,rej){
+      var r=orig.call(pc,new RTCSessionDescription({type:desc.type,sdp:sdp}),res,rej);
+      if(r&&r.then)r.then(res,rej);
+    })}
+    if(!pc.PR_visto){pc.PR_visto=true;pc.addEventListener('iceconnectionstatechange',function(){diz('Ligação com celular: '+pc.iceConnectionState)})}
+    diz('Celular chamando…');
+    var sdp=limpa(desc.sdp);
+    var r=tenta(sdp).catch(function(){return tenta(antigo(sdp))}).then(function(){diz('Pedido aceito, ligando…')},function(e){diz('TV recusou o pedido: '+(e&&e.message||e));throw e});
+    if(ok)r.then(ok,falha);
+    return r;
+  };
+})();
 function supports(p,v){return !!(w.CSS&&CSS.supports&&CSS.supports(p,v))}
 w.PR_CONIC=supports('background','conic-gradient(red,blue)');
 /* gap em flexbox só existe a partir do Chrome 84 */
