@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PARTY ROOM</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080620;--card:#17123f;--blue:#1fa8ff;--violet:#8b3dff;--ink:#f4f2ff;--mute:#aaa4d6}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font:500 17px Figtree,system-ui,sans-serif;color:var(--ink);background:radial-gradient(at 15% 10%,#12336f,transparent 55%),radial-gradient(at 90% 90%,#3b1275,transparent 55%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+h1,h2,.code{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;overflow-wrap:anywhere}
+button,input{font:800 1.05rem Figtree,system-ui,sans-serif;border-radius:14px;border:0;padding:16px;width:100%;color:#fff}
+button{background:linear-gradient(100deg,#0877e8,var(--violet));cursor:pointer}
+button:active{transform:scale(.96)}button:focus-visible,input:focus{outline:3px solid #fff}
+button.alt{background:var(--card)}button.on{outline:4px solid #fff}
+input{background:#fff;color:#120b33}
+.phone{max-width:460px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px;display:grid;gap:12px;text-align:center}
+.tv{height:100vh;padding:3vmin 4vmin;display:flex;flex-direction:column;gap:2vmin;text-align:center;font-size:2.4vmin}
+.top,.players{display:flex;justify-content:space-between;align-items:center;gap:2vmin;flex-wrap:wrap}
+.players{justify-content:center}.players span{background:var(--card);padding:1vmin 2vmin;border-radius:9vmin}
+.players .off{opacity:.35}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vmin;animation:in .5s}
+@keyframes in{from{opacity:0;transform:scale(.92)}}
+.tv h1{font-size:8vmin}.tv h2{font-size:5vmin;max-width:80vw}
+.code{font-size:7vmin;letter-spacing:.2em;color:var(--blue);text-shadow:0 0 4vmin var(--blue)}
+#qr{background:#fff;padding:2vmin;border-radius:2vmin;line-height:0}#qr img,#qr canvas{width:28vmin!important;height:28vmin!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2vmin;width:80vw}
+.grid div{padding:3vmin;border-radius:2vmin;background:var(--card);font-size:3.6vmin;border-left:1.5vmin solid var(--blue)}
+.grid div:nth-child(even){border-color:var(--violet)}
+.grid .ok{background:#087a55;animation:in .6s}.grid .no{opacity:.35}
+.wrap{position:relative}.wrap:before{content:"▼";position:absolute;top:-4vmin;left:calc(50% - 2.5vmin);font-size:5vmin;z-index:2}
+.wheel{width:56vmin;height:56vmin;border-radius:50%;position:relative;border:1.2vmin solid #fff;box-shadow:0 0 8vmin var(--violet);transition:transform 5s cubic-bezier(.12,.8,.15,1)}
+.wheel b{position:absolute;left:50%;top:50%;width:25vmin;text-align:right;transform-origin:0 50%;margin-top:-1.5vmin;font-size:2.8vmin;white-space:nowrap;overflow:hidden}
+.boxes{display:flex;gap:5vmin}.box{width:22vmin;height:22vmin;border-radius:3vmin;background:linear-gradient(140deg,var(--blue),var(--violet));display:grid;place-items:center;font:800 7vmin Unbounded,sans-serif;animation:float 2s ease-in-out infinite;padding:1vmin}
+.box.open{background:#fff;color:#20104f;font-size:3.5vmin;animation:in .7s;transform:scale(1.15)}
+@keyframes float{50%{transform:translateY(-2vmin) rotate(3deg)}}
+.fx{position:fixed;top:-20px;width:12px;height:18px;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.box,.fx,#stage{animation:none}}
+.i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.35em}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const ico=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+({'quiz': '<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h0"/>', 'wheel': '<circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>', 'dare': '<path d="M13 2L4 14h7l-1 8 10-13h-7z"/>', 'box': '<path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7C5 7 6 1 12 7c6-6 7 0 0 0"/>', 'secret': '<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/>', 'crown': '<path d="M3 18L2 7l6 4 4-7 4 7 6-4-1 11zM3 21h18"/>', 'tv': '<path d="M2 5h20v13H2zM8 22h8"/>', 'phone': '<path d="M7 2h10v20H7zM11 18h2"/>', 'ok': '<path d="M4 13l5 5L20 6"/>', 'no': '<path d="M6 6l12 12M18 6L6 18"/>'})[n]+'</svg>';
+const $=s=>document.querySelector(s), app=$('#app'), PRE='partyroom-v1-';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const rnd=a=>a[Math.random()*a.length|0], mix=a=>[...a].sort(()=>Math.random()-.5);
+const NAMES={quiz:ico('quiz')+'Quiz',wheel:ico('wheel')+'Roleta',dare:ico('dare')+'Desafios',box:ico('box')+'Caixa misteriosa',secret:ico('secret')+'Resposta secreta',mine:ico('quiz')+'Minhas perguntas'};
+
+/* ---------- TV (fonte da verdade) ---------- */
+function startTV(){
+const QUIZ=[
+['Qual é o maior planeta do Sistema Solar?','Júpiter','Saturno','Netuno','Terra'],
+['Quantas cordas tem um violão comum?','6','4','5','7'],
+['Qual é a capital da Austrália?','Camberra','Sydney','Melbourne','Perth'],
+['Quem pintou a Mona Lisa?','Leonardo da Vinci','Michelangelo','Rafael','Picasso'],
+['Qual animal é o mais rápido em terra?','Guepardo','Leão','Cavalo','Avestruz'],
+['Em que ano o homem pisou na Lua pela primeira vez?','1969','1959','1972','1981'],
+['Qual é o símbolo químico do ouro?','Au','Ag','Or','Fe'],
+['Qual é o maior oceano da Terra?','Pacífico','Atlântico','Índico','Ártico'],
+['Qual é o maior país do mundo em área?', 'Rússia', 'Canadá', 'China', 'Brasil'],
+['Qual é o rio que passa por Paris?', 'Sena', 'Tâmisa', 'Danúbio', 'Reno'],
+['Qual é a capital do Canadá?', 'Ottawa', 'Toronto', 'Vancouver', 'Montreal'],
+['Qual é a capital do Japão?', 'Tóquio', 'Quioto', 'Osaka', 'Nagoia'],
+['Em que continente fica o Egito?', 'África', 'Ásia', 'Europa', 'Oceania'],
+['Qual é o menor país do mundo?', 'Vaticano', 'Mônaco', 'San Marino', 'Malta'],
+['Qual é a capital do Tocantins?', 'Palmas', 'Araguaína', 'Gurupi', 'Macapá'],
+['Quem escreveu Dom Casmurro?', 'Machado de Assis', 'José de Alencar', 'Jorge Amado', 'Eça de Queirós'],
+['Em que ano o Brasil declarou a independência?', '1822', '1500', '1889', '1808'],
+['Quem foi o primeiro presidente do Brasil?', 'Deodoro da Fonseca', 'Getúlio Vargas', 'Dom Pedro II', 'Floriano Peixoto'],
+['Em que ano caiu o Muro de Berlim?', '1989', '1975', '1991', '1961'],
+['Quem pintou A Noite Estrelada?', 'Van Gogh', 'Monet', 'Dalí', 'Picasso'],
+['Quantos planetas tem o Sistema Solar?', '8', '7', '9', '10'],
+['Qual gás as plantas absorvem na fotossíntese?', 'Gás carbônico', 'Oxigênio', 'Hidrogênio', 'Hélio'],
+['Qual é o maior órgão do corpo humano?', 'Pele', 'Fígado', 'Cérebro', 'Pulmão'],
+['Qual planeta é chamado de Planeta Vermelho?', 'Marte', 'Vênus', 'Júpiter', 'Mercúrio'],
+['Qual é a fórmula da água?', 'H2O', 'CO2', 'O2', 'NaCl'],
+['Quantos lados tem um hexágono?', '6', '5', '7', '8'],
+['Qual é o maior animal do planeta?', 'Baleia-azul', 'Elefante', 'Girafa', 'Tubarão-baleia'],
+['Qual destes mamíferos voa?', 'Morcego', 'Esquilo', 'Pinguim', 'Avestruz'],
+['Quantas patas tem uma aranha?', '8', '6', '10', '12'],
+['Quantos jogadores um time de futebol tem em campo?', '11', '10', '9', '12'],
+['Em que país surgiu o judô?', 'Japão', 'China', 'Coreia do Sul', 'Tailândia'],
+['De quantos em quantos anos ocorre a Copa do Mundo?', '4', '2', '3', '5'],
+['Qual seleção venceu a Copa de 2022?', 'Argentina', 'França', 'Brasil', 'Croácia'],
+['Quantas teclas tem um piano padrão?', '88', '76', '61', '100'],
+['Qual é o ingrediente principal do guacamole?', 'Abacate', 'Pepino', 'Ervilha', 'Limão'],
+['De que país vem a pizza napolitana?', 'Itália', 'Grécia', 'Espanha', 'França'],
+['Qual é o nome do brinquedo caubói em Toy Story?', 'Woody', 'Buzz', 'Rex', 'Andy'],
+['Quantas cores tem o arco-íris na lista tradicional?', '7', '5', '6', '8'],
+['Quanto é 7 vezes 8?', '56', '54', '64', '48'],
+['Qual é o metal líquido em temperatura ambiente?', 'Mercúrio', 'Chumbo', 'Alumínio', 'Estanho']];
+const DARES=['Imite um animal até alguém adivinhar','Cante um refrão com voz de ópera','Faça sua melhor pose de estátua por 10 segundos','Elogie cada pessoa da sala','Narre o que está acontecendo como um locutor de futebol','Dance sem música por 15 segundos'];
+const ASK=['Qual superpoder inútil você escolheria?','Que nome você daria a esta festa?','Qual seria o título do filme da sua vida?','O que nunca se deve dizer num primeiro encontro?'];
+const P={}, S={game:'lobby',phase:'',n:0};
+let mine=[], deckM=[];try{mine=JSON.parse(load('pr-mine'))||[]}catch(e){}
+let deck=[], custom=[], shown=-1, tick, rot=0, ac;
+let code=load('pr-code');
+if(!code){code=Array.from({length:5},()=>rnd('ABCDEFGHJKLMNPQRSTUVWXYZ')).join('');save('pr-code',code)}
+const url=location.href.split('#')[0]+'#'+code;
+
+function beep(...f){try{ac=ac||new AudioContext();f.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.21)})}catch(e){}}
+function party(){beep(523,659,784,1047);for(let i=0;i<60;i++){const d=document.createElement('i');d.className='fx';d.style.cssText=`left:${Math.random()*100}vw;background:hsl(${190+Math.random()*120},100%,65%);animation-delay:${Math.random()}s`;document.body.append(d);setTimeout(()=>d.remove(),4000)}}
+
+const list=()=>Object.values(P), online=()=>list().filter(p=>p.on), host=()=>online()[0];
+
+app.innerHTML=`<div class="tv"><div class="top"><h2 style="font-size:3vmin">PARTY ROOM</h2><span id="info"></span><span id="net">Conectando…</span></div><div id="stage"></div><div class="players" id="pl"></div></div>`;
+
+function view(p){
+  const v={mode:S.mode,nq:mine.length,game:S.game,phase:S.phase,n:S.n,host:p===host(),name:p.name,score:p.score,mine:p.ans};
+  if(S.game==='quiz'){v.opts=S.opts;if(S.phase==='show')v.right=p.ans===S.right}
+  if(S.game==='secret')v.q=S.q;
+  if(S.game==='box')v.turn=p.pid===S.who;
+  return v;
+}
+function sync(){list().forEach(p=>{if(p.on&&p.conn.open)p.conn.send(view(p))})}
+
+function draw(){
+  $('#pl').innerHTML=list().map(p=>`<span class="${p.on?'':'off'}">${p===host()?ico('crown'):''}${esc(p.name)} <b>${p.score}</b></span>`).join('');
+  $('#info').textContent=S.game==='lobby'?'':'Sala '+code;
+  const st=$('#stage');
+  if(shown!==S.n){
+    shown=S.n;st.style.animation='none';st.offsetWidth;st.style.animation='';
+    st.innerHTML=scene();
+    if(S.game==='lobby'){if(window.QRCode)new QRCode($('#qr'),{text:url,width:300,height:300})}
+    if(S.game==='wheel')spin();
+  }
+  const c=$('#count');
+  if(c)c.textContent=online().filter(p=>p.ans!=null).length+' de '+online().length+' responderam';
+  sync();
+}
+function scene(){
+  const g=S.game;
+  if(g==='lobby')return `<h2>${list().length?ico('crown')+'escolhe a brincadeira no celular':'Aponte a câmera do celular'}</h2><div id="qr"></div><div class="code">${code}</div><p>${location.protocol==='file:'?'Publique este arquivo na internet para o celular conseguir abrir.':esc(url)}</p>`;
+  if(g==='quiz')return `<h2>${esc(S.q)}</h2><div class="grid">${S.opts.map((o,i)=>`<div class="${S.phase==='show'?(i===S.right?'ok':'no'):''}">${'ABCD'[i]}. ${esc(o)}</div>`).join('')}</div>`+(S.phase==='ask'?'<h2 id="time">20</h2><p id="count"></p>':'');
+  if(g==='wheel')return `<h2 id="win">Girando…</h2><div class="wrap"><div class="wheel" id="wheel"></div></div>`;
+  if(g==='dare')return `<h2>${esc(S.who.name)}, é a sua vez!</h2><h1>${esc(S.q)}</h1>`;
+  if(g==='box')return `<h2>${S.phase==='show'?esc(S.msg):esc(P[S.who].name)+', escolha uma caixa no celular'}</h2><div class="boxes">${[0,1,2].map(i=>`<div class="box ${S.pick===i?'open':''}">${S.pick===i?esc(S.prizes[i][0]):i+1}</div>`).join('')}</div>`;
+  if(S.phase==='ask')return `<h2>${esc(S.q)}</h2><p>Escreva no celular. Ninguém vê até a revelação.</p><p id="count"></p>`;
+  return `<h2>${esc(S.q)}</h2><div class="grid">${mix(list().filter(p=>p.ans!=null)).map(p=>`<div>${esc(p.ans)}</div>`).join('')||'<div>Ninguém respondeu</div>'}</div>`;
+}
+function spin(){
+  const w=S.players, seg=360/w.length, el=$('#wheel'), n=S.n;
+  el.style.background=`conic-gradient(${w.map((_,i)=>`hsl(${200+(i%2)*65+i*4},85%,${i%2?45:55}%) ${i*seg}deg ${(i+1)*seg}deg`).join()})`;
+  el.innerHTML=w.map((p,i)=>`<b style="transform:rotate(${(i+.5)*seg-90}deg)">${esc(p.name)}</b>`).join('');
+  el.style.transform=`rotate(${rot}deg)`;el.offsetWidth;
+  rot=Math.ceil(rot/360)*360+2160-(S.win+.5)*seg;
+  el.style.transform=`rotate(${rot}deg)`;
+  for(let i=0,t=0;i<28;i++){t+=60+i*i*.55;setTimeout(()=>S.n===n&&beep(440),t)}
+  setTimeout(()=>{if(S.n===n){$('#win').textContent=''+w[S.win].name+'!';party()}},5100);
+}
+
+function start(mode){
+  if(mode==='mine'&&!mine.length)return;
+  const game=mode==='mine'?'quiz':mode;S.mode=mode;
+  const on=online();if(!on.length)return;
+  clearInterval(tick);list().forEach(p=>p.ans=null);
+  Object.assign(S,{game,phase:'ask',pick:null,n:S.n+1});
+  if(game==='quiz'){
+    if(!deck.length)deck=mix(QUIZ);
+    if(mode==='mine'&&!deckM.length)deckM=mix(mine);
+    const [q,right,...wrong]=(mode==='mine'?deckM:deck).pop(), opts=mix([right,...wrong]);
+    Object.assign(S,{q,opts,right:opts.indexOf(right),end:Date.now()+20000});
+    tick=setInterval(()=>{const s=Math.ceil((S.end-Date.now())/1000);if(s<=0)return reveal();if($('#time'))$('#time').textContent=s;if(s<=5)beep(880)},1000);
+  }
+  if(game==='wheel'){S.players=on;S.win=Math.random()*on.length|0;S.phase='show'}
+  if(game==='dare'){S.who=rnd(on);S.q=custom.length?custom.shift():rnd(DARES)}
+  if(game==='box'){S.who=rnd(on).pid;S.prizes=mix([['+300 pontos',300],['-100 pontos',-100],[rnd(['Dance agora!','Conte um segredo leve','Imite alguém famoso']),0]])}
+  if(game==='secret')S.q=rnd(ASK);
+  beep(392,587);draw();
+}
+function reveal(){
+  if(S.phase!=='ask'||!['quiz','secret'].includes(S.game))return;
+  clearInterval(tick);S.phase='show';S.n++;
+  if(S.game==='quiz')list().forEach(p=>{if(p.ans===S.right)p.score+=100+p.bonus});
+  party();draw();
+}
+
+function act(p,a,v){
+  const boss=p===host();
+  if(a==='game'&&boss&&NAMES[v])return start(v);
+  if(a==='addQ'&&Array.isArray(v)&&v.length===5&&v.every(x=>typeof x==='string'&&x.trim())){
+    const q=v.map((x,i)=>x.trim().slice(0,i?40:120));mine.push(q);deckM.push(q);save('pr-mine',JSON.stringify(mine));beep(988)}
+  if(a==='clearQ'&&boss){mine=[];deckM=[];save('pr-mine','[]')}
+  if(a==='menu'&&boss){clearInterval(tick);S.game='lobby';S.phase='';S.n++}
+  if(a==='reveal'&&boss)return reveal();
+  if(a==='done'&&boss&&S.game==='dare'&&S.phase==='ask'){S.who.score+=100;S.phase='done';party()}
+  if(a==='addDare'&&typeof v==='string'&&v.trim()){custom.push(v.trim().slice(0,90));beep(988)}
+  if(a==='answer'&&S.phase==='ask'&&p.ans==null){
+    if(S.game==='quiz'&&[0,1,2,3].includes(v)){p.ans=v;p.bonus=Math.max(0,Math.round((S.end-Date.now())/200))}
+    else if(S.game==='secret'&&typeof v==='string'&&v.trim())p.ans=v.trim().slice(0,70);
+    else return;
+    beep(740);
+    if(online().every(x=>x.ans!=null))return reveal();
+  }
+  if(a==='box'&&S.game==='box'&&S.phase==='ask'&&p.pid===S.who&&[0,1,2].includes(v)){
+    S.pick=v;S.phase='show';S.n++;S.msg=p.name+' abriu: '+S.prizes[v][0];p.score+=S.prizes[v][1];party();
+  }
+  draw();
+}
+
+function open(){
+  const peer=new Peer(PRE+code);
+  peer.on('open',()=>$('#net').textContent='Sala no ar');
+  peer.on('connection',c=>{
+    let p;
+    c.on('data',m=>{
+      if(m.t==='join'){
+        const pid=String(m.pid);
+        p=P[pid]||(P[pid]={pid,score:0,ans:null});
+        const old=p.conn;p.conn=c;p.on=true;p.seen=Date.now();
+        p.name=String(m.name).slice(0,14)||'Alguém';
+        if(old&&old!==c)old.close();
+        if(S.game==='lobby')S.n++;
+        beep(660,880);draw();
+      }else if(p&&p.conn===c){p.seen=Date.now();if(m.t==='act')act(p,m.a,m.v)}
+    });
+    c.on('close',()=>{if(p&&p.conn===c){p.on=false;draw()}});
+  });
+  peer.on('disconnected',()=>{$('#net').textContent='Reconectando…';setTimeout(()=>!peer.destroyed&&peer.reconnect(),2000)});
+  peer.on('error',e=>{$('#net').textContent=''+e.type;if(peer.destroyed||e.type==='unavailable-id'){peer.destroy();setTimeout(open,4000)}});
+}
+setInterval(()=>{list().forEach(p=>{if(p.on&&Date.now()-p.seen>10000){p.on=false;draw()}});sync()},3000);
+draw();open();
+}
+
+/* ---------- Celular (controle privado) ---------- */
+function startPhone(code){
+let pid=load('pr-pid');if(!pid){pid=Math.random().toString(36).slice(2);save('pr-pid',pid)}
+let writing=false, name, peer, conn, last=0, prev='', gen=0;
+app.innerHTML=`<form class="phone"><h1>PARTY ROOM</h1><input id="c" placeholder="Código da sala" maxlength="5" value="${esc(code)}" required autocapitalize="characters"><input id="nm" placeholder="Seu nome" maxlength="14" value="${esc(load('pr-name')||'')}" required><button>Entrar na sala</button></form>`;
+$('form').onsubmit=e=>{
+  e.preventDefault();code=$('#c').value.trim().toUpperCase();name=$('#nm').value.trim();save('pr-name',name);
+  app.innerHTML='<div class="phone"><p id="net"></p><div id="ui" class="phone"></div></div>';
+  connect();
+  setInterval(()=>{if(conn&&conn.open)conn.send({t:'ping'});if(Date.now()-last>10000)connect()},3000);
+};
+function connect(){
+  const g=++gen;last=Date.now();prev='';
+  if(peer)peer.destroy();
+  $('#net').textContent='Procurando a TV… confira o código se demorar.';
+  peer=new Peer();
+  peer.on('open',()=>{
+    conn=peer.connect(PRE+code,{reliable:true});
+    conn.on('open',()=>conn.send({t:'join',pid,name}));
+    conn.on('data',v=>{if(g!==gen)return;last=Date.now();$('#net').textContent='Conectado à sala '+code;render(v)});
+    conn.on('close',()=>{if(g===gen){last=0;$('#net').textContent='Reconectando…'}});
+  });
+  peer.on('error',()=>{if(g===gen)$('#net').textContent='TV não encontrada. Tentando de novo…'});
+}
+const send=(a,v)=>{if(conn&&conn.open){conn.send({t:'act',a,v});navigator.vibrate&&navigator.vibrate(30)}};
+const btn=(label,a,v,cls='')=>`<button class="${cls}" data-a="${a}" data-v="${v??''}">${label}</button>`;
+function render(s){
+  const key=JSON.stringify(s);if(key===prev)return;prev=key;
+  const draft={};document.querySelectorAll('#ui input').forEach(i=>draft[i.id]=i.value);
+  let h=`<h2>${esc(s.name)} · ${s.score} pts</h2>`;
+  if(s.game==='quiz'){
+    if(s.phase==='ask')h+=`<p>${s.mine==null?'Escolha em segredo':'Resposta enviada'}</p>`+s.opts.map((o,i)=>btn('ABCD'[i]+'. '+esc(o),'answer',i,s.mine===i?'on':'alt')).join('');
+    else h+=`<h1>${s.right?ico('ok')+'Acertou!':ico('no')+'Não foi dessa vez'}</h1>`;
+  }
+  if(s.game==='secret'&&s.phase==='ask')h+=`<p>${esc(s.q)}</p>`+(s.mine==null?'<input id="ans" maxlength="70" placeholder="Sua resposta secreta">'+btn('Enviar resposta','text'):'<p>Enviada</p>');
+  if(s.game==='box')h+=s.turn&&s.phase==='ask'?'<p>Sua vez!</p>'+[0,1,2].map(i=>btn(ico('box')+'Caixa '+(i+1),'box',i)).join(''):'<p>Olhe para a TV</p>';
+  if(['lobby','dare'].includes(s.game))h+='<input id="dare" maxlength="90" placeholder="Escreva um desafio secreto">'+btn('Guardar desafio','addDare',null,'alt');
+  if(s.game==='lobby'){
+    h+=btn(writing?'Fechar':'Escrever pergunta','toggle',null,'alt')+`<p>${s.nq} pergunta(s) personalizada(s) salva(s)</p>`;
+    if(writing)h+=['Pergunta','Resposta certa','Errada 1','Errada 2','Errada 3'].map((t,i)=>`<input id="q${i}" maxlength="${i?40:120}" placeholder="${t}">`).join('')+btn('Salvar pergunta','addQ');
+  }
+  if(s.host){
+    h+='<p>'+ico('crown')+'Você controla a festa</p>';
+    if(s.phase==='ask'&&(s.game==='quiz'||s.game==='secret'))h+=btn('Revelar na TV','reveal');
+    if(s.game==='dare'&&s.phase==='ask')h+=btn('Cumpriu o desafio (+100)','done');
+    if(s.game!=='lobby')h+=btn('Próxima rodada','game',s.game==='quiz'?s.mode:s.game)+btn('Voltar ao menu','menu',null,'alt');
+    else h+=Object.entries(NAMES).filter(([k])=>k!=='mine'||s.nq).map(([k,n])=>btn(n,'game',k)).join('')+(s.nq?btn('Apagar minhas perguntas','clearQ',null,'alt'):'');
+  }else if(s.game==='lobby')h+='<p>Aguarde o líder escolher a brincadeira.</p>';
+  const ui=$('#ui');ui.innerHTML=h;
+  for(const id in draft){const i=$('#'+id);if(i)i.value=draft[id]}
+  ui.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a, v=b.dataset.v;
+    if(a==='toggle'){writing=!writing;prev='';return render(s)}
+    if(a==='addQ'){const f=[0,1,2,3,4].map(i=>$('#q'+i)),vazio=f.find(i=>!i.value.trim());if(vazio)return vazio.focus();send(a,f.map(i=>i.value));f.forEach(i=>i.value='');return}
+    if(a==='text'||a==='addDare'){const i=$(a==='text'?'#ans':'#dare');if(!i.value.trim())return i.focus();send(a==='text'?'answer':a,i.value);i.value=''}
+    else send(a,a==='answer'||a==='box'?+v:v);
+  });
+}
+}
+
+/* ---------- Entrada ---------- */
+if(!window.Peer)app.innerHTML='<div class="phone"><h2>Sem conexão</h2><p>Não foi possível carregar a biblioteca. Verifique a internet e recarregue.</p></div>';
+else if(location.hash.length>1)startPhone(location.hash.slice(1).toUpperCase());
+else{
+  app.innerHTML='<div class="phone"><h1>PARTY ROOM</h1><p>Escolha o que este aparelho vai ser.</p><button id="tv">Esta é a TV</button><button id="ph" class="alt">Este é o controle</button></div>';
+  $('#tv').onclick=()=>{document.documentElement.requestFullscreen?.()?.catch(()=>{});startTV()};
+  $('#ph').onclick=()=>startPhone('');
+  $('#tv').focus();
+}
+</script>
+</body>
+</html>
