@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>PARTY ROOM</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -616,7 +618,7 @@ let pid=load('pr-pid');if(!pid){pid=Math.random().toString(36).slice(2);save('pr
 let name, peer, conn, last=0, gen=0;
 app.innerHTML=`<form class="phone"><h1>PARTY ROOM</h1><input id="c" placeholder="Código da sala" maxlength="5" value="${esc(code)}" required autocapitalize="characters"><input id="nm" placeholder="Seu nome" maxlength="14" value="${esc(load('pr-name')||'')}" required><button>Entrar na sala</button></form>`;
 $('form').onsubmit=e=>{
-  e.preventDefault();code=$('#c').value.trim().toUpperCase();name=$('#nm').value.trim();save('pr-name',name);
+  e.preventDefault();telaCheia();code=$('#c').value.trim().toUpperCase();name=$('#nm').value.trim();save('pr-name',name);
   app.innerHTML='<div class="phone"><p id="net"></p><div id="ui" class="phone"></div></div>';
   connect();
   setInterval(()=>{if(conn&&conn.open)conn.send({t:'ping'});if(Date.now()-last>10000)connect()},3000);
@@ -685,11 +687,16 @@ return {render,reset:()=>{prev=''}};
 }
 
 /* ---------- Entrada ---------- */
+function telaCheia(){
+  const d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!f||document.fullscreenElement||document.webkitFullscreenElement)return;
+  try{f.call(d)?.catch(()=>{})}catch(e){}
+}
 const home=()=>{
   app.innerHTML='<div class="phone"><h1>PARTY ROOM</h1><p>Escolha o que este aparelho vai ser.</p><button id="tv">Esta é a TV</button><button id="ph" class="alt">Este é o controle</button><p id="warn"></p></div>';
   const need=f=>()=>window.Peer?f():$('#warn').textContent='Sem internet. Verifique a conexão e recarregue.';
-  $('#tv').onclick=need(()=>{document.documentElement.requestFullscreen?.()?.catch(()=>{});startTV()});
-  $('#ph').onclick=need(()=>startPhone(''));
+  $('#tv').onclick=need(()=>{telaCheia();startTV()});
+  $('#ph').onclick=need(()=>{telaCheia();startPhone('')});
 };
 if(location.hash.length>1&&window.Peer)startPhone(location.hash.slice(1).toUpperCase());
 else home();
