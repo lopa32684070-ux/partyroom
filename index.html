@@ -6,7 +6,7 @@
 <title>PARTY ROOM</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080620;--card:#17123f;--blue:#1fa8ff;--violet:#8b3dff;--ink:#f4f2ff;--mute:#aaa4d6}
+:root{--u:1vmin;color-scheme:dark;--bg:#080620;--card:#17123f;--blue:#1fa8ff;--violet:#8b3dff;--ink:#f4f2ff;--mute:#aaa4d6}
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;font:500 17px Figtree,system-ui,sans-serif;color:var(--ink);background:radial-gradient(at 15% 10%,#12336f,transparent 55%),radial-gradient(at 90% 90%,#3b1275,transparent 55%),var(--bg);background-attachment:fixed;overflow-x:hidden}
 h1,h2,.code{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;overflow-wrap:anywhere}
@@ -16,29 +16,45 @@ button:active{transform:scale(.96)}button:focus-visible,input:focus{outline:3px 
 button.alt{background:var(--card)}button.on{outline:4px solid #fff}
 input{background:#fff;color:#120b33}
 .phone{max-width:460px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px;display:grid;gap:12px;text-align:center}
-.tv{height:100vh;padding:3vmin 4vmin;display:flex;flex-direction:column;gap:2vmin;text-align:center;font-size:2.4vmin}
-.top,.players{display:flex;justify-content:space-between;align-items:center;gap:2vmin;flex-wrap:wrap}
-.players{justify-content:center}.players span{background:var(--card);padding:1vmin 2vmin;border-radius:9vmin}
+.tv{height:100vh;padding:calc(var(--u)*3) calc(var(--u)*4);display:flex;flex-direction:column;gap:calc(var(--u)*2);text-align:center;font-size:calc(var(--u)*2.4)}
+.top,.players{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);flex-wrap:wrap}
+.players{justify-content:center}.players span{background:var(--card);padding:calc(var(--u)*1) calc(var(--u)*2);border-radius:calc(var(--u)*9)}
 .players .off{opacity:.35}
-#stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vmin;animation:in .5s}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*3);animation:in .5s}
 @keyframes in{from{opacity:0;transform:scale(.92)}}
-.tv h1{font-size:8vmin}.tv h2{font-size:5vmin;max-width:80vw}
-.code{font-size:7vmin;letter-spacing:.2em;color:var(--blue);text-shadow:0 0 4vmin var(--blue)}
-#qr{background:#fff;padding:2vmin;border-radius:2vmin;line-height:0}#qr img,#qr canvas{width:28vmin!important;height:28vmin!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:2vmin;width:80vw}
-.grid div{padding:3vmin;border-radius:2vmin;background:var(--card);font-size:3.6vmin;border-left:1.5vmin solid var(--blue)}
+.tv h1{font-size:calc(var(--u)*8)}.tv h2{font-size:calc(var(--u)*5);max-width:80vw}
+.code{font-size:calc(var(--u)*7);letter-spacing:.2em;color:var(--blue);text-shadow:0 0 calc(var(--u)*4) var(--blue)}
+#qr{background:#fff;padding:calc(var(--u)*2);border-radius:calc(var(--u)*2);line-height:0}#qr img,#qr canvas{width:calc(var(--u)*28)!important;height:calc(var(--u)*28)!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2);width:80vw}
+.grid div{padding:calc(var(--u)*3);border-radius:calc(var(--u)*2);background:var(--card);font-size:calc(var(--u)*3.6);border-left:calc(var(--u)*1.5) solid var(--blue)}
 .grid div:nth-child(even){border-color:var(--violet)}
 .grid .ok{background:#087a55;animation:in .6s}.grid .no{opacity:.35}
-.wrap{position:relative}.wrap:before{content:"▼";position:absolute;top:-4vmin;left:calc(50% - 2.5vmin);font-size:5vmin;z-index:2}
-.wheel{width:56vmin;height:56vmin;border-radius:50%;position:relative;border:1.2vmin solid #fff;box-shadow:0 0 8vmin var(--violet);transition:transform 5s cubic-bezier(.12,.8,.15,1)}
-.wheel b{position:absolute;left:50%;top:50%;width:25vmin;text-align:right;transform-origin:0 50%;margin-top:-1.5vmin;font-size:2.8vmin;white-space:nowrap;overflow:hidden}
-.boxes{display:flex;gap:5vmin}.box{width:22vmin;height:22vmin;border-radius:3vmin;background:linear-gradient(140deg,var(--blue),var(--violet));display:grid;place-items:center;font:800 7vmin Unbounded,sans-serif;animation:float 2s ease-in-out infinite;padding:1vmin}
-.box.open{background:#fff;color:#20104f;font-size:3.5vmin;animation:in .7s;transform:scale(1.15)}
-@keyframes float{50%{transform:translateY(-2vmin) rotate(3deg)}}
+.wrap{position:relative}.wrap:before{content:"▼";position:absolute;top:calc(var(--u)*-4);left:calc(50% - calc(var(--u)*2.5));font-size:calc(var(--u)*5);z-index:2}
+.wheel{width:calc(var(--u)*56);height:calc(var(--u)*56);border-radius:50%;position:relative;border:calc(var(--u)*1.2) solid #fff;box-shadow:0 0 calc(var(--u)*8) var(--violet);transition:transform 5s cubic-bezier(.12,.8,.15,1)}
+.wheel b{position:absolute;left:50%;top:50%;width:calc(var(--u)*25);text-align:right;transform-origin:0 50%;margin-top:calc(var(--u)*-1.5);font-size:calc(var(--u)*2.8);white-space:nowrap;overflow:hidden}
+.boxes{display:flex;gap:calc(var(--u)*5)}.box{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:calc(var(--u)*3);background:linear-gradient(140deg,var(--blue),var(--violet));display:grid;place-items:center;font:800 calc(var(--u)*7) Unbounded,sans-serif;animation:float 2s ease-in-out infinite;padding:calc(var(--u)*1)}
+.box.open{background:#fff;color:#20104f;font-size:calc(var(--u)*3.5);animation:in .7s;transform:scale(1.15)}
+@keyframes float{50%{transform:translateY(calc(var(--u)*-2)) rotate(3deg)}}
 .fx{position:fixed;top:-20px;width:12px;height:18px;animation:fall 2.8s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.box,.fx,#stage{animation:none}}
 .i{width:1.2em;height:1.2em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.35em}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu button{font-size:.95rem;padding:14px 6px}
+h3{font:800 .95rem Figtree,sans-serif;color:var(--mute);text-align:left;margin-top:8px}
+.bar{display:flex;justify-content:space-between;background:var(--card);padding:12px 16px;border-radius:14px;font-weight:800}
+details{background:var(--card);border-radius:14px;padding:14px;display:grid}summary{cursor:pointer;font-weight:800}details>*{margin-top:8px}
+.lobby{display:flex;gap:calc(var(--u)*7);align-items:center;justify-content:center}.lobby>div{display:grid;gap:calc(var(--u)*2);justify-items:center;max-width:45%}
+.kh>:nth-child(4n+1){background:#e21b3c;--f:"▲"}.kh>:nth-child(4n+2){background:#1368ce;--f:"◆"}.kh>:nth-child(4n+3){background:#b47d00;--f:"●"}.kh>:nth-child(4n){background:#26890c;--f:"■"}
+.kh>*{border:0!important;color:#fff;text-shadow:0 1px 3px #0008;box-shadow:inset 0 -6px #0004}.kh>*::before{content:var(--f);display:inline-block;margin-right:.5em;font-size:1.3em}
+.grid.kh>*{display:flex;align-items:center;justify-content:center;min-height:calc(var(--u)*13);font-weight:800}.grid.kh>.ok{outline:calc(var(--u)*.8) solid #fff}.grid.kh>.ok::after{content:"✓";margin-left:.6em;font-size:1.4em}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pad button{min-height:130px;overflow-wrap:anywhere}.pad button::before{display:block;margin:0 0 6px;font-size:2rem}.pad.done button:not(.on){opacity:.3}
+.res{border-radius:20px;padding:34px 16px;animation:pop .5s cubic-bezier(.2,1.6,.4,1);background:#c4183a}.res.win{background:#1f7f0a}.res b{display:block;font:800 2rem Unbounded,sans-serif}.res i{display:block;font-size:4rem;font-style:normal}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}.res.lose{animation:shake .4s 2}
+.grid.kh>*{animation:pop .5s backwards}.grid.kh>:nth-child(2){animation-delay:.1s}.grid.kh>:nth-child(3){animation-delay:.2s}.grid.kh>:nth-child(4){animation-delay:.3s}
+.bartime{width:80%;height:calc(var(--u)*1.6);background:var(--blue);border-radius:99px;transform-origin:left;animation:drain linear forwards}@keyframes drain{to{transform:scaleX(0);background:#e21b3c}}
+.players span{transition:.3s}.players .got{background:#1f7f0a;transform:scale(1.12)}.players em{color:#7dffb0;font-style:normal;font-weight:800}
+.rank{display:grid;gap:calc(var(--u)*1.5);width:70%}.rank div{display:flex;justify-content:space-between;background:linear-gradient(90deg,#8b3dff var(--w),var(--card) var(--w));padding:calc(var(--u)*2);border-radius:calc(var(--u)*1.5);font-size:calc(var(--u)*3.2);animation:pop .5s backwards}
+@media(prefers-reduced-motion:reduce){.res,.res.lose,.grid.kh>*,.rank div{animation:none}}
 </style>
 </head>
 <body>
@@ -52,9 +68,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rnd=a=>a[Math.random()*a.length|0], mix=a=>[...a].sort(()=>Math.random()-.5);
-const NAMES={quiz:ico('quiz')+'Quiz',wheel:ico('wheel')+'Roleta',dare:ico('dare')+'Desafios',box:ico('box')+'Caixa misteriosa',secret:ico('secret')+'Resposta secreta',mine:ico('quiz')+'Minhas perguntas'};
+const NAMES={quiz:ico('quiz')+'Quiz',tf:ico('ok')+'Verdadeiro ou falso',guess:ico('quiz')+'Chute certeiro',who:ico('crown')+'Quem é mais provável',rather:ico('dare')+'Você prefere',reflex:ico('dare')+'Reflexo',wheel:ico('wheel')+'Roleta',dare:ico('dare')+'Desafios',box:ico('box')+'Caixa misteriosa',secret:ico('secret')+'Resposta secreta',mine:ico('quiz')+'Minhas perguntas'};
 
 /* ---------- TV (fonte da verdade) ---------- */
+const GROUPS=[['Conhecimento',['quiz','tf','guess','mine']],['Sobre a galera',['who','rather','secret']],['Sorte e ação',['wheel','dare','box','reflex']]];
+const TF=[['O Sol é uma estrela',1],['Os morcegos são cegos',0],['A Austrália é maior que o Brasil',0],['O polvo tem três corações',1],['A Grande Muralha é visível da Lua a olho nu',0],['O mel pode durar anos sem estragar',1],['Tubarões são mamíferos',0],['O Brasil faz fronteira com o Chile',0],['A banana é tecnicamente uma baga',1],['O diamante é feito de carbono',1]];
+const GUESS=[['Quantos ossos tem um adulto?',206],['Em que ano o Titanic afundou?',1912],['Quantos minutos tem um dia?',1440],['Quantos países são membros da ONU?',193],['Em que ano nasceu o Pelé?',1940],['Quantas casas tem um tabuleiro de xadrez?',64]];
+const WHO=['esquecer o próprio aniversário','virar famoso','dormir no meio da festa','sobreviver a um apocalipse zumbi','gastar o salário em um dia','chorar vendo desenho'];
+const RATHER=[['Poder voar','Ficar invisível'],['Só comer doce','Só comer salgado'],['Voltar ao passado','Ver o futuro'],['Viver sem celular','Viver sem música'],['Morar na praia','Morar na montanha'],['Falar com animais','Falar todas as línguas']];
+
 function startTV(){
 const QUIZ=[
 ['Qual é o maior planeta do Sistema Solar?','Júpiter','Saturno','Netuno','Terra'],
@@ -99,9 +121,336 @@ const QUIZ=[
 ['Qual é o metal líquido em temperatura ambiente?', 'Mercúrio', 'Chumbo', 'Alumínio', 'Estanho']];
 const DARES=['Imite um animal até alguém adivinhar','Cante um refrão com voz de ópera','Faça sua melhor pose de estátua por 10 segundos','Elogie cada pessoa da sala','Narre o que está acontecendo como um locutor de futebol','Dance sem música por 15 segundos'];
 const ASK=['Qual superpoder inútil você escolheria?','Que nome você daria a esta festa?','Qual seria o título do filme da sua vida?','O que nunca se deve dizer num primeiro encontro?'];
-const P={}, S={game:'lobby',phase:'',n:0};
+const L=t=>t.trim().split('\n');
+QUIZ.push(...L(`
+Qual é a capital da Argentina?|Buenos Aires|Córdoba|Rosário|Montevidéu
+Qual é a capital de Portugal?|Lisboa|Porto|Coimbra|Braga
+Qual é a capital da Itália?|Roma|Milão|Veneza|Nápoles
+Qual é a capital da Espanha?|Madri|Barcelona|Sevilha|Valência
+Qual é a capital do Peru?|Lima|Cusco|Arequipa|Quito
+Qual é a capital do Chile?|Santiago|Valparaíso|Concepción|La Paz
+Qual é a capital da Turquia?|Ancara|Istambul|Esmirna|Antália
+Qual é a capital da Bahia?|Salvador|Ilhéus|Feira de Santana|Recife
+Qual é a capital do Amazonas?|Manaus|Belém|Porto Velho|Parintins
+Qual é a capital do Paraná?|Curitiba|Londrina|Maringá|Joinville
+Qual é a capital do Ceará?|Fortaleza|Natal|Sobral|Teresina
+Qual país tem formato de bota?|Itália|Grécia|Chile|Portugal
+Em que país ficam as pirâmides de Gizé?|Egito|México|Peru|Sudão
+Em que país fica Machu Picchu?|Peru|Bolívia|México|Equador
+Em que cidade fica a Torre Eiffel?|Paris|Londres|Lyon|Bruxelas
+Qual é o maior deserto quente do mundo?|Saara|Atacama|Gobi|Kalahari
+Qual é a montanha mais alta acima do nível do mar?|Everest|K2|Aconcágua|Kilimanjaro
+Qual é a moeda do Japão?|Iene|Yuan|Won|Rupia
+Que língua se fala oficialmente no Brasil?|Português|Espanhol|Inglês|Francês
+Qual planeta fica mais perto do Sol?|Mercúrio|Vênus|Marte|Terra
+Qual planeta tem os anéis mais visíveis?|Saturno|Júpiter|Urano|Netuno
+Qual é o satélite natural da Terra?|Lua|Titã|Europa|Fobos
+Qual gás é o mais abundante no ar?|Nitrogênio|Oxigênio|Gás carbônico|Argônio
+Qual é o símbolo químico do ferro?|Fe|F|Ir|Au
+Qual é o símbolo químico do sódio?|Na|So|S|Sd
+Quantos graus tem um ângulo reto?|90|45|180|360
+A quantos graus Celsius a água ferve ao nível do mar?|100|90|120|80
+Qual órgão bombeia o sangue?|Coração|Pulmão|Fígado|Rim
+Quantos cromossomos tem em geral uma célula humana?|46|23|44|48
+Qual animal é o mais alto do mundo?|Girafa|Elefante|Camelo|Avestruz
+Qual destes é um marsupial?|Canguru|Castor|Lontra|Tatu
+Como se chama o filhote do sapo?|Girino|Alevino|Larva|Potro
+Qual inseto produz mel?|Abelha|Formiga|Borboleta|Grilo
+Quem escreveu Romeu e Julieta?|Shakespeare|Cervantes|Victor Hugo|Dante
+Quem escreveu Dom Quixote?|Cervantes|Camões|Borges|Lorca
+Quem pintou o teto da Capela Sistina?|Michelangelo|Leonardo da Vinci|Rafael|Donatello
+Quem criou a Turma da Mônica?|Mauricio de Sousa|Ziraldo|Monteiro Lobato|Laerte
+Quem criou o Sítio do Picapau Amarelo?|Monteiro Lobato|Ziraldo|Ruth Rocha|Cecília Meireles
+Quem propôs a teoria da relatividade?|Einstein|Newton|Galileu|Darwin
+Em que ano começou a Segunda Guerra Mundial?|1939|1914|1945|1929
+Em que ano os portugueses chegaram ao Brasil?|1500|1492|1530|1600
+Em que ano foi assinada a Lei Áurea?|1888|1822|1889|1850
+Quantas Copas o Brasil venceu até 2022?|5|4|6|3
+Quantos jogadores de vôlei cada time tem em quadra?|6|5|7|4
+Em que esporte se usa uma raquete e uma peteca?|Badminton|Tênis|Squash|Ping-pong
+Qual é a distância aproximada de uma maratona?|42 km|21 km|10 km|50 km
+Quantos anéis tem o símbolo olímpico?|5|4|6|7
+Qual peça do xadrez se move em L?|Cavalo|Bispo|Torre|Rainha
+Quantas cartas tem um baralho comum sem curingas?|52|48|54|40
+Qual é o principal ingrediente do pão?|Farinha|Açúcar|Ovo|Manteiga
+Qual fruta é usada para fazer vinho?|Uva|Maçã|Ameixa|Manga
+Quantos segundos tem uma hora?|3600|600|6000|1440
+Quanto é 12 vezes 12?|144|124|154|132
+Qual destes números é primo?|17|15|21|27
+`).map(x=>x.split('|')));
+TF.push(...L(`
+1|A Lua não tem luz própria
+0|O Sol gira em torno da Terra
+1|Vênus é mais quente que Mercúrio
+0|O som se propaga no vácuo
+1|A água se expande ao congelar
+1|A luz do Sol leva cerca de 8 minutos para chegar à Terra
+0|Aranhas são insetos
+1|Baleias são mamíferos
+0|Os camelos guardam água nas corcovas
+1|O avestruz é a maior ave viva
+1|A girafa tem sete vértebras no pescoço, como nós
+0|Morcegos são aves
+1|O coala é um marsupial
+0|A capital da Austrália é Sydney
+1|O Brasil faz fronteira com o Uruguai
+0|O Brasil faz fronteira com o Equador
+1|A Rússia fica na Europa e na Ásia
+0|O rio Amazonas deságua no Pacífico
+1|O Japão é formado por ilhas
+0|A Islândia fica no Hemisfério Sul
+1|O tomate é botanicamente um fruto
+0|O corpo humano adulto tem 500 ossos
+1|A pele é um órgão
+0|Um hexágono tem cinco lados
+1|Zero é um número par
+0|O número 1 é primo
+1|Um ano bissexto tem 366 dias
+0|O basquete tem 11 jogadores por time em quadra
+1|O Brasil sediou a Copa de 2014
+0|O ouro é o metal mais leve que existe
+`).map(x=>{const [v,q]=x.split('|');return [q,+v]}));
+GUESS.push(...L(`
+Quantas teclas tem um piano padrão?|88
+Quantas cartas tem um baralho com 2 curingas?|54
+Quantos dias tem um ano bissexto?|366
+Quantas horas tem uma semana?|168
+Quantos segundos tem um dia?|86400
+Quantos estados tem o Brasil, sem contar o DF?|26
+Quantos elementos tem a tabela periódica atual?|118
+Quantos dentes permanentes tem um adulto, com os sisos?|32
+Quantos corações tem um polvo?|3
+Quantas peças tem um jogo de xadrez?|32
+Quantas peças tem um dominó comum?|28
+Quantas faces tem um cubo mágico no total de adesivos?|54
+Quantas letras tem o nosso alfabeto?|26
+Em que ano o homem pisou na Lua?|1969
+Em que ano caiu o Muro de Berlim?|1989
+Em que ano Brasília foi inaugurada?|1960
+Em que ano Santos-Dumont voou com o 14-bis?|1906
+Em que ano começou a Revolução Francesa?|1789
+Em que ano Colombo chegou à América?|1492
+Em que ano começou a Primeira Guerra Mundial?|1914
+Em que ano aconteceu a primeira Copa do Mundo?|1930
+Quantos metros tem uma piscina olímpica?|50
+Quantos minutos dura um jogo de futebol, sem acréscimos?|90
+Quanto é 25 vezes 25?|625
+`).map(x=>{const [q,n]=x.split('|');return [q,+n]}));
+WHO.push(...L(`rir na hora errada
+perder o celular estando com ele na mão
+chegar atrasado no próprio casamento
+entrar num reality show
+adotar dez gatos
+virar milionário
+se perder mesmo usando GPS
+responder mensagem três dias depois
+comer a última fatia sem perguntar
+virar presidente
+cantar alto no chuveiro
+acreditar numa pegadinha boba
+passar o dia inteiro de pijama
+virar influencer
+dar o melhor conselho
+fazer amizade na fila do mercado
+morar em outro país
+queimar o miojo
+assistir uma série inteira num dia
+vencer uma competição de dança
+falar sozinho
+guardar um segredo até o fim`));
+RATHER.push(...L(`Ter teletransporte|Parar o tempo
+Sempre calor|Sempre frio
+Ser muito rico|Ter muito tempo livre
+Ler mentes|Prever o futuro
+Pizza para sempre|Hambúrguer para sempre
+Só assistir filmes|Só assistir séries
+Morar no campo|Morar numa cidade grande
+Ter um dragão|Ser um dragão
+Nunca mais dormir|Dormir 14 horas por dia
+Ser famoso|Ser invisível para a fama
+Respirar debaixo d'água|Voar bem devagar
+Perder as fotos|Perder os contatos
+Acordar cedo sempre|Dormir tarde sempre
+Falar só cantando|Andar só dançando
+Viajar para o espaço|Explorar o fundo do mar
+Ter um robô cozinheiro|Ter um robô faxineiro
+Sem internet por um mês|Sem banho quente por um mês
+Cachorro que fala|Gato que fala`).map(x=>x.split('|')));
+DARES.push(...L(`Faça uma propaganda do objeto mais próximo
+Fale como robô até a próxima rodada
+Imite alguém da sala sem dizer quem é
+Conte uma piada sem rir
+Ande como se estivesse na Lua
+Faça uma mímica de um filme
+Invente um rap sobre a festa
+Fique num pé só por 20 segundos
+Diga o alfabeto ao contrário até a letra Q
+Faça a sua melhor risada de vilão
+Apresente a pessoa ao lado como se fosse famosa
+Desenhe um bicho no ar para adivinharem
+Fale três elogios para quem está à sua esquerda
+Finja ganhar um prêmio e faça o discurso
+Imite um bebê pedindo comida
+Faça a previsão do tempo da sala
+Diga um trava-língua bem rápido
+Invente um aperto de mão com o líder`));
+ASK.push(...L(`Qual seria o seu nome de super-herói?
+O que você levaria para uma ilha deserta?
+Qual comida deveria ser proibida?
+Que animal comandaria melhor o mundo?
+Qual é a pior desculpa para chegar atrasado?
+Que música toca quando você entra numa sala?
+Qual seria o nome da sua banda?
+O que você compraria primeiro se ficasse milionário?
+Qual lei maluca você criaria?
+Que emoji resume a sua semana?
+Qual talento você gostaria de ter amanhã?
+O que os gatos pensam de nós?
+Qual seria o pior sabor de sorvete?
+Que profissão você inventaria?
+Qual é a coisa mais superestimada do mundo?
+O que você diria para um alienígena primeiro?`));
+
+/* ---------- Níveis: 1 fácil, 2 médio, 3 difícil ---------- */
+const LV=new Map();
+const MED=/Austrália\?|Canadá\?|cordas|símbolo químico do (ouro|ferro)|menor país|Tocantins|Dom Casmurro|independência|Muro|Noite Estrelada|fotossíntese|maior órgão|judô|napolitana|metal líquido|Peru\?|Chile\?|Amazonas\?|Paraná|Ceará|Machu|montanha|moeda|abundante|marsupial|Quixote|Sistina|Sítio|relatividade|Guerra|Lei Áurea|peteca|maratona|primo|Vênus|cromossomos|som se propaga|Camelos|camelos|vértebras|Islândia|Equador|botanicamente|leve|baga|Muralha|tem três corações|ONU|Titanic|tabela|14-bis|Revolução|Colombo|Brasília|primeira Copa/i;
+const HARD=/Turquia|cromossomos|primeiro presidente|símbolo químico do sódio|Vênus é mais quente|vértebras|Pelé|tabela periódica|14-bis|segundos tem um dia|peças tem um dominó/i;
+[QUIZ,TF,GUESS].forEach(a=>a.forEach(x=>LV.set(x[0],HARD.test(x[0])?3:MED.test(x[0])?2:1)));
+const add=(a,n,txt,f)=>L(txt).forEach(l=>{const x=f(l.split('|'));if(!LV.has(x[0])){LV.set(x[0],n);a.push(x)}});
+const q=x=>x, vf=([v,t])=>[t,+v], num=([t,n])=>[t,+n];
+add(QUIZ,1,`Qual animal é conhecido como o rei da selva?|Leão|Tigre|Urso|Lobo
+Que cor resulta de azul com amarelo?|Verde|Roxo|Laranja|Marrom
+Quantos meses tem um ano?|12|10|11|13
+Qual é a capital do Brasil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+Qual animal mia?|Gato|Cachorro|Pato|Ovelha
+Qual é o super-herói que escala paredes com teias?|Homem-Aranha|Batman|Flash|Thor
+Onde vive o peixe-palhaço?|No mar|Em rios gelados|No deserto|Em cavernas secas
+Quantos dedos temos nas duas mãos?|10|8|12|9
+Qual instrumento tem baquetas?|Bateria|Flauta|Violino|Harpa
+Qual é a fruta amarela que o macaco costuma comer nos desenhos?|Banana|Abacaxi|Limão|Maracujá
+Que estação vem depois do verão?|Outono|Inverno|Primavera|Verão de novo
+Qual esporte usa cesta?|Basquete|Vôlei|Tênis|Golfe
+De que é feito o queijo?|Leite|Trigo|Soja verde|Milho
+Qual é o oposto de norte?|Sul|Leste|Oeste|Centro
+Quantos lados tem um triângulo?|3|4|5|6`,q);
+add(QUIZ,2,`Qual é a capital do Egito?|Cairo|Alexandria|Luxor|Gizé
+Qual é a capital da Colômbia?|Bogotá|Medellín|Cali|Cartagena
+Qual é a capital de Santa Catarina?|Florianópolis|Joinville|Blumenau|Chapecó
+Quem escreveu O Pequeno Príncipe?|Saint-Exupéry|Júlio Verne|Victor Hugo|Andersen
+Quem pintou o Abaporu?|Tarsila do Amaral|Anita Malfatti|Portinari|Di Cavalcanti
+Qual é o maior bioma brasileiro?|Amazônia|Cerrado|Mata Atlântica|Caatinga
+Qual vitamina a pele produz com a luz do sol?|Vitamina D|Vitamina C|Vitamina A|Vitamina K
+Em que país fica o Taj Mahal?|Índia|Paquistão|Irã|Nepal
+Quem compôs a Quinta Sinfonia com quatro notas famosas na abertura?|Beethoven|Mozart|Bach|Chopin
+Qual é o maior osso do corpo humano?|Fêmur|Tíbia|Úmero|Bacia
+Qual é a moeda do Reino Unido?|Libra esterlina|Euro|Franco|Coroa
+Que cientista formulou as três leis do movimento?|Newton|Einstein|Kepler|Pascal
+Qual é o menor estado do Brasil em área?|Sergipe|Alagoas|Rio de Janeiro|Espírito Santo
+Qual país deu a Estátua da Liberdade aos EUA?|França|Inglaterra|Espanha|Itália
+Qual parte da célula guarda a maior parte do DNA?|Núcleo|Membrana|Ribossomo|Citoplasma`,q);
+add(QUIZ,3,`Qual é a capital da Mongólia?|Ulan Bator|Astana|Tasquente|Bishkek
+Qual é a capital da Nova Zelândia?|Wellington|Auckland|Christchurch|Hamilton
+Qual é o símbolo químico do potássio?|K|P|Po|Pt
+Qual é o rio mais extenso que passa por Portugal e Espanha?|Tejo|Douro|Guadiana|Ebro
+Quem escreveu Grande Sertão: Veredas?|Guimarães Rosa|Graciliano Ramos|Jorge Amado|Euclides da Cunha
+Em que ano Constantinopla foi conquistada pelos otomanos?|1453|1492|1389|1517
+Qual é a partícula de carga negativa do átomo?|Elétron|Próton|Nêutron|Fóton
+Qual é a maior lua de Saturno?|Titã|Reia|Encélado|Ganimedes
+Quem formulou as leis da herança estudando ervilhas?|Mendel|Darwin|Pasteur|Lamarck
+Qual era a capital do Brasil antes do Rio de Janeiro?|Salvador|Recife|Ouro Preto|São Luís
+Qual é o ponto mais alto do Brasil?|Pico da Neblina|Pico da Bandeira|Monte Roraima|Pico das Agulhas Negras
+Qual órgão produz a insulina?|Pâncreas|Fígado|Baço|Rim
+Quem pintou Guernica?|Picasso|Dalí|Miró|Goya
+Qual é o mineral mais duro da escala de Mohs?|Diamante|Coríndon|Topázio|Quartzo
+Em que país fica a antiga cidade de Petra?|Jordânia|Líbano|Síria|Israel`,q);
+add(TF,1,`1|Os peixes respiram por brânquias
+0|Os pinguins sabem voar
+1|O gelo é água em estado sólido
+0|Uma semana tem oito dias
+1|As abelhas produzem mel
+0|A Terra é o maior planeta do Sistema Solar
+1|O Brasil fica na América do Sul
+0|Cobras têm quatro patas`,vf);
+add(TF,2,`1|O Brasil é o maior país da América do Sul
+0|O Nilo deságua no Mar Vermelho
+1|O sangue humano circula em artérias e veias
+0|Antibióticos curam a gripe
+1|Lisboa é banhada pelo rio Tejo
+0|A Suíça tem saída para o mar
+1|O golfinho respira ar pelos pulmões
+0|Os fungos são plantas`,vf);
+add(TF,3,`1|Um dia em Vênus dura mais que um ano em Vênus
+0|A capital do Canadá fica na província de Quebec
+1|O ornitorrinco é um mamífero que bota ovos
+0|O bronze é uma liga de cobre e zinco
+1|A França tem território na América do Sul
+0|O maior deserto do mundo é o Saara, contando os frios
+1|Cleópatra viveu mais perto do pouso na Lua que da Grande Pirâmide
+0|A luz viaja mais rápido na água que no vácuo`,vf);
+add(GUESS,1,`Quantos dias tem o mês de setembro?|30
+Quantas patas têm três cachorros juntos?|12
+Quantas rodas têm cinco bicicletas?|10
+Quantos ovos há em duas dúzias?|24
+Quantos anos tem um século?|100
+Quantas faces tem um dado comum?|6`,num);
+add(GUESS,2,`Quantos meses do ano têm 31 dias?|7
+Quantos estados dos EUA existem?|50
+Em que ano a internet da Web (WWW) foi proposta?|1989
+Em que ano o Brasil virou República?|1889
+Em que ano a Torre Eiffel foi inaugurada?|1889
+Quanto é a soma dos ângulos de um triângulo, em graus?|180`,num);
+add(GUESS,3,`Quantos metros de altitude tem o Everest?|8849
+Qual é o número atômico do ouro?|79
+Quantos ossos tem um pé humano?|26
+Quantas teclas pretas tem um piano padrão?|36
+Em que ano começou a Revolução Russa?|1917
+Quanto é 17 vezes 23?|391`,num);
+WHO.push(...L(`esquecer onde estacionou
+chorar em comercial de TV
+virar chef de cozinha
+perder o voo
+conversar com as plantas
+ser o último a sair da festa
+ficar rico com uma ideia maluca
+mandar mensagem no grupo errado
+dormir assistindo filme
+ganhar um reality de culinária
+rir do próprio tombo
+comprar algo inútil de madrugada`));
+RATHER.push(...L(`Só música antiga|Só música nova
+Sempre dizer a verdade|Nunca saber se mentem para você
+Ter três braços|Ter três pernas
+Férias na neve|Férias na praia
+Ser o mais engraçado|Ser o mais inteligente
+Perder o paladar para doce|Perder o paladar para salgado
+Morar numa casa na árvore|Morar num barco
+Saber tocar tudo|Saber dançar tudo
+Conhecer seus bisnetos|Conhecer seus tataravós
+Café para sempre|Suco para sempre`).map(x=>x.split('|')));
+DARES.push(...L(`Imite um jogador comemorando um gol
+Fale só rimando até a sua próxima frase acabar
+Faça um comercial de um sapato
+Imite um robô com pouca bateria
+Narre a vida de alguém da sala como documentário
+Cante parabéns em ritmo de funk
+Faça três caretas diferentes em cinco segundos
+Mime um animal marinho
+Invente um slogan para o grupo
+Desfile como modelo pela sala`));
+ASK.push(...L(`Que nome teria o seu restaurante?
+Qual seria o pior presente de aniversário?
+O que seu celular diria sobre você?
+Qual invenção o mundo ainda precisa?
+Se hoje virasse feriado, seria o dia de quê?
+Qual seria o título desta noite no jornal?
+Que superstição você inventaria?
+Qual palavra deveria entrar no dicionário?`));
+const LVN=['Misturado','Fácil','Médio','Difícil'];
+const P={}, S={game:'lobby',phase:'',n:0,lv:0,level:+load('pr-level')||0};
+const pool=a=>S.level?a.filter(x=>LV.get(x[0])===S.level):a, mult=()=>S.lv?(S.lv+1)/2:1;
 let mine=[], deckM=[];try{mine=JSON.parse(load('pr-mine'))||[]}catch(e){}
-let deck=[], custom=[], shown=-1, tick, rot=0, ac;
+const decks={}, draw1=(k,a)=>{if(!decks[k]||!decks[k].length)decks[k]=mix(a);return decks[k].pop()};
+let custom=[], shown=-1, tick, rot=0, ac;
 let code=load('pr-code');
 if(!code){code=Array.from({length:5},()=>rnd('ABCDEFGHJKLMNPQRSTUVWXYZ')).join('');save('pr-code',code)}
 const url=location.href.split('#')[0]+'#'+code;
@@ -111,24 +460,25 @@ function party(){beep(523,659,784,1047);for(let i=0;i<60;i++){const d=document.c
 
 const list=()=>Object.values(P), online=()=>list().filter(p=>p.on), host=()=>online()[0];
 
-app.innerHTML=`<div class="tv"><div class="top"><h2 style="font-size:3vmin">PARTY ROOM</h2><span id="info"></span><span id="net">Conectando…</span></div><div id="stage"></div><div class="players" id="pl"></div></div>`;
+app.innerHTML=`<div class="tv"><div class="top"><h2 style="font-size:3vmin">PARTY ROOM</h2><span id="info"></span><span id="net">Conectando…</span></div><div id="stage"></div><div id="next" style="display:grid;justify-items:center"></div><div class="players" id="pl"></div></div>`;
 
 function view(p){
-  const v={mode:S.mode,nq:mine.length,game:S.game,phase:S.phase,n:S.n,host:p===host(),name:p.name,score:p.score,mine:p.ans};
-  if(S.game==='quiz'){v.opts=S.opts;if(S.phase==='show')v.right=p.ans===S.right}
-  if(S.game==='secret')v.q=S.q;
+  const v={lv:S.lv,level:S.level,gain:p.gain,streak:p.streak,pos:ranking().indexOf(p)+1,answer:S.phase!=='show'?null:S.game==='quiz'?S.opts[S.right]:S.game==='guess'?S.right:null,go:S.go,q:S.q,mode:S.mode,nq:mine.length,game:S.game,phase:S.phase,n:S.n,host:p===host(),name:p.name,score:p.score,mine:p.ans};
+  if(S.game==='quiz'||S.game==='vote')v.opts=S.opts;
+  if(S.game==='quiz'&&S.phase==='show')v.right=p.ans===S.right;
   if(S.game==='box')v.turn=p.pid===S.who;
   return v;
 }
 function sync(){list().forEach(p=>{if(p.on&&p.conn.open)p.conn.send(view(p))})}
 
 function draw(){
-  $('#pl').innerHTML=list().map(p=>`<span class="${p.on?'':'off'}">${p===host()?ico('crown'):''}${esc(p.name)} <b>${p.score}</b></span>`).join('');
+  $('#pl').innerHTML=list().map(p=>`<span class="${p.on?'':'off'} ${S.phase==='ask'&&p.ans!=null?'got':''}">${p===host()?ico('crown'):''}${esc(p.name)} <b>${p.score}</b>${S.phase==='show'&&p.gain>0?' <em>+'+p.gain+'</em>':''}</span>`).join('');
   $('#info').textContent=S.game==='lobby'?'':'Sala '+code;
   const st=$('#stage');
   if(shown!==S.n){
     shown=S.n;st.style.animation='none';st.offsetWidth;st.style.animation='';
     st.innerHTML=scene();
+    if(S.phase==='ask'&&['quiz','guess','vote','secret'].includes(S.game))st.insertAdjacentHTML('beforeend',`<div class="bartime" style="animation-duration:${(S.end-Date.now())/1000}s"></div>`);
     if(S.game==='lobby'){if(window.QRCode)new QRCode($('#qr'),{text:url,width:300,height:300})}
     if(S.game==='wheel')spin();
   }
@@ -136,10 +486,14 @@ function draw(){
   if(c)c.textContent=online().filter(p=>p.ans!=null).length+' de '+online().length+' responderam';
   sync();
 }
+const lvTag=()=>S.lv?`<p>${LVN[S.lv]} · pontos ×${String(mult()).replace('.',',')}</p>`:'';
 function scene(){
   const g=S.game;
-  if(g==='lobby')return `<h2>${list().length?ico('crown')+'escolhe a brincadeira no celular':'Aponte a câmera do celular'}</h2><div id="qr"></div><div class="code">${code}</div><p>${location.protocol==='file:'?'Publique este arquivo na internet para o celular conseguir abrir.':esc(url)}</p>`;
-  if(g==='quiz')return `<h2>${esc(S.q)}</h2><div class="grid">${S.opts.map((o,i)=>`<div class="${S.phase==='show'?(i===S.right?'ok':'no'):''}">${'ABCD'[i]}. ${esc(o)}</div>`).join('')}</div>`+(S.phase==='ask'?'<h2 id="time">20</h2><p id="count"></p>':'');
+  if(g==='lobby')return `<div class="lobby"><div><div id="qr"></div><div class="code">${code}</div><p>Dificuldade: <b>${LVN[S.level]}</b></p></div><div><h2>${list().length?'O líder escolhe no celular':'Aponte a câmera do celular'}</h2>${GROUPS.map(([t,k])=>`<p><b>${t}</b><br>${k.map(x=>NAMES[x].replace(/<svg.*svg>/,'')).join(', ')}</p>`).join('')}</div></div>`;
+  if(g==='vote')return `<h2>${esc(S.q)}</h2><div class="grid kh">${S.opts.map((o,i)=>`<div class="${S.phase==='show'?(S.top.includes(i)?'ok':'no'):''}">${esc(o)}${S.phase==='show'?' — '+list().filter(p=>p.ans===i).length+' voto(s)':''}</div>`).join('')}</div>`+(S.phase==='ask'?'<p id="count"></p>':'');
+  if(g==='guess')return lvTag()+`<h2>${esc(S.q)}</h2>`+(S.phase==='ask'?'<h2 id="time">30</h2><p id="count"></p>':`<h1>${S.right}</h1><div class="grid">${list().filter(p=>p.ans!=null).map(p=>`<div class="${S.top.includes(p.pid)?'ok':''}">${esc(p.name)}: ${p.ans}</div>`).join('')}</div>`);
+  if(g==='reflex')return S.phase==='ask'?`<h1 style="color:${S.go?'#3dffa0':'#ff6b8a'}">${S.go?'AGORA!':'Espere o verde…'}</h1>`:`<h2>${esc(S.msg)}</h2>`;
+  if(g==='quiz')return lvTag()+`<h2>${esc(S.q)}</h2><div class="grid kh">${S.opts.map((o,i)=>`<div class="${S.phase==='show'?(i===S.right?'ok':'no'):''}">${esc(o)}</div>`).join('')}</div>`+(S.phase==='ask'?'<h2 id="time">20</h2><p id="count"></p>':'');
   if(g==='wheel')return `<h2 id="win">Girando…</h2><div class="wrap"><div class="wheel" id="wheel"></div></div>`;
   if(g==='dare')return `<h2>${esc(S.who.name)}, é a sua vez!</h2><h1>${esc(S.q)}</h1>`;
   if(g==='box')return `<h2>${S.phase==='show'?esc(S.msg):esc(P[S.who].name)+', escolha uma caixa no celular'}</h2><div class="boxes">${[0,1,2].map(i=>`<div class="box ${S.pick===i?'open':''}">${S.pick===i?esc(S.prizes[i][0]):i+1}</div>`).join('')}</div>`;
@@ -159,28 +513,50 @@ function spin(){
 
 function start(mode){
   if(mode==='mine'&&!mine.length)return;
-  const game=mode==='mine'?'quiz':mode;S.mode=mode;
+  const game={mine:'quiz',tf:'quiz',who:'vote',rather:'vote'}[mode]||mode;S.mode=mode;
   const on=online();if(!on.length)return;
-  clearInterval(tick);list().forEach(p=>p.ans=null);
+  clearInterval(tick);clearTimeout(S.to);stopNext();list().forEach(p=>{p.ans=null;p.gain=0});
   Object.assign(S,{game,phase:'ask',pick:null,n:S.n+1});
-  if(game==='quiz'){
-    if(!deck.length)deck=mix(QUIZ);
+  S.lv=0;
+  if(mode==='tf'){const [q,t]=draw1('tf'+S.level,pool(TF));S.lv=LV.get(q);Object.assign(S,{q,opts:['Verdadeiro','Falso'],right:t?0:1})}
+  else if(game==='quiz'){
     if(mode==='mine'&&!deckM.length)deckM=mix(mine);
-    const [q,right,...wrong]=(mode==='mine'?deckM:deck).pop(), opts=mix([right,...wrong]);
-    Object.assign(S,{q,opts,right:opts.indexOf(right),end:Date.now()+20000});
+    const [q,right,...wrong]=mode==='mine'?deckM.pop():draw1('quiz'+S.level,pool(QUIZ)), opts=mix([right,...wrong]);
+    Object.assign(S,{q,opts,right:opts.indexOf(right),lv:mode==='mine'?0:LV.get(q)});
+  }
+  if(mode==='who')Object.assign(S,{q:'Quem é mais provável de '+draw1('who',WHO)+'?',opts:on.map(p=>p.name)});
+  if(mode==='rather')Object.assign(S,{q:'Você prefere…',opts:draw1('rather',RATHER)});
+  if(game==='guess'){const [q,right]=draw1('guess'+S.level,pool(GUESS));Object.assign(S,{q,right,lv:LV.get(q)})}
+  if(['quiz','guess','vote','secret'].includes(game)){
+    S.end=Date.now()+(game==='guess'||game==='secret'?30000:20000);
     tick=setInterval(()=>{const s=Math.ceil((S.end-Date.now())/1000);if(s<=0)return reveal();if($('#time'))$('#time').textContent=s;if(s<=5)beep(880)},1000);
   }
+  if(game==='reflex'){S.go=false;S.to=setTimeout(()=>{S.go=true;S.n++;S.t0=Date.now();beep(1047);draw();S.to=setTimeout(reveal,5000)},2000+Math.random()*4000)}
   if(game==='wheel'){S.players=on;S.win=Math.random()*on.length|0;S.phase='show'}
-  if(game==='dare'){S.who=rnd(on);S.q=custom.length?custom.shift():rnd(DARES)}
+  if(game==='dare'){S.who=rnd(on);S.q=custom.length?custom.shift():draw1('dare',DARES)}
   if(game==='box'){S.who=rnd(on).pid;S.prizes=mix([['+300 pontos',300],['-100 pontos',-100],[rnd(['Dance agora!','Conte um segredo leve','Imite alguém famoso']),0]])}
-  if(game==='secret')S.q=rnd(ASK);
+  if(game==='secret')S.q=draw1('ask',ASK);
   beep(392,587);draw();
+  if(game==='wheel')next(12000);
+  if(game==='dare')next(30000);
+  if(game==='box')S.auto=setTimeout(()=>P[S.who]&&act(P[S.who],'box',Math.random()*3|0),20000);
 }
+const ranking=()=>[...list()].sort((a,b)=>b.score-a.score);
+function board(){const r=ranking().slice(0,5),m=Math.max(1,r[0]?.score||1);return '<h2>Placar</h2><div class="rank">'+r.map((p,i)=>`<div style="--w:${Math.max(0,p.score)/m*100}%;animation-delay:${i*.15}s"><b>${i+1}º ${esc(p.name)}</b><span>${p.gain>0?'+'+p.gain+' · ':''}${p.score}</span></div>`).join('')+'</div>'}
+function stopNext(){clearTimeout(S.auto);$('#next').innerHTML=''}
+function next(ms){stopNext();$('#next').innerHTML=`<p>Próxima rodada já vem</p><div class="bartime" style="animation-duration:${ms/1000}s"></div>`;S.auto=setTimeout(()=>start(S.mode),ms)}
 function reveal(){
-  if(S.phase!=='ask'||!['quiz','secret'].includes(S.game))return;
-  clearInterval(tick);S.phase='show';S.n++;
-  if(S.game==='quiz')list().forEach(p=>{if(p.ans===S.right)p.score+=100+p.bonus});
-  party();draw();
+  if(S.phase!=='ask'||!['quiz','secret','vote','guess','reflex'].includes(S.game))return;
+  clearInterval(tick);clearTimeout(S.to);S.phase='show';S.n++;
+  const ans=list().filter(p=>p.ans!=null);list().forEach(p=>p.before=p.score);
+  if(S.game==='vote'){const c=S.opts.map((_,i)=>ans.filter(p=>p.ans===i).length),m=Math.max(...c);S.top=c.flatMap((x,i)=>m&&x===m?[i]:[]);ans.forEach(p=>{if(S.top.includes(p.ans))p.score+=100})}
+  if(S.game==='guess'){const m=Math.min(...ans.map(p=>Math.abs(p.ans-S.right)));S.top=ans.filter(p=>Math.abs(p.ans-S.right)===m).map(p=>p.pid);S.top.forEach(i=>P[i].score+=200*mult())}
+  if(S.game==='reflex'){const w=ans.filter(p=>p.ans>=0).sort((a,b)=>a.ans-b.ans)[0];if(w)w.score+=200;S.msg=w?w.name+' foi mais rápido: '+w.ans+' ms':'Ninguém pontuou'}
+  if(S.game==='quiz')list().forEach(p=>{if(p.ans===S.right)p.score+=Math.round((100+p.bonus)*mult())});
+  list().forEach(p=>{p.gain=p.score-p.before;if(S.game==='quiz')p.streak=p.gain>0?(p.streak||0)+1:0});
+  if(S.game==='secret'||list().some(p=>p.gain>0))party();else beep(220,165);
+  draw();next(S.game==='secret'?15000:11000);
+  const n=S.n;if(S.game!=='secret')setTimeout(()=>{if(S.n===n){$('#stage').innerHTML=board();beep(523,784)}},4500);
 }
 
 function act(p,a,v){
@@ -188,20 +564,23 @@ function act(p,a,v){
   if(a==='game'&&boss&&NAMES[v])return start(v);
   if(a==='addQ'&&Array.isArray(v)&&v.length===5&&v.every(x=>typeof x==='string'&&x.trim())){
     const q=v.map((x,i)=>x.trim().slice(0,i?40:120));mine.push(q);deckM.push(q);save('pr-mine',JSON.stringify(mine));beep(988)}
+  if(a==='level'&&boss&&S.game==='lobby'&&[0,1,2,3].includes(+v)){S.level=+v;save('pr-level',S.level);S.n++}
   if(a==='clearQ'&&boss){mine=[];deckM=[];save('pr-mine','[]')}
-  if(a==='menu'&&boss){clearInterval(tick);S.game='lobby';S.phase='';S.n++}
+  if(a==='menu'&&boss){clearInterval(tick);clearTimeout(S.to);stopNext();S.game='lobby';S.phase='';S.n++}
   if(a==='reveal'&&boss)return reveal();
-  if(a==='done'&&boss&&S.game==='dare'&&S.phase==='ask'){S.who.score+=100;S.phase='done';party()}
+  if(a==='done'&&boss&&S.game==='dare'&&S.phase==='ask'){S.who.score+=100;S.phase='done';party();next(5000)}
   if(a==='addDare'&&typeof v==='string'&&v.trim()){custom.push(v.trim().slice(0,90));beep(988)}
   if(a==='answer'&&S.phase==='ask'&&p.ans==null){
-    if(S.game==='quiz'&&[0,1,2,3].includes(v)){p.ans=v;p.bonus=Math.max(0,Math.round((S.end-Date.now())/200))}
+    if((S.game==='quiz'||S.game==='vote')&&Number.isInteger(v)&&v>=0&&v<S.opts.length){p.ans=v;p.bonus=S.game==='quiz'?Math.max(0,Math.round((S.end-Date.now())/200)):0}
     else if(S.game==='secret'&&typeof v==='string'&&v.trim())p.ans=v.trim().slice(0,70);
+    else if(S.game==='guess'&&String(v).trim()&&Number.isFinite(+v))p.ans=+v;
+    else if(S.game==='reflex')p.ans=S.go?Date.now()-S.t0:-1;
     else return;
     beep(740);
     if(online().every(x=>x.ans!=null))return reveal();
   }
   if(a==='box'&&S.game==='box'&&S.phase==='ask'&&p.pid===S.who&&[0,1,2].includes(v)){
-    S.pick=v;S.phase='show';S.n++;S.msg=p.name+' abriu: '+S.prizes[v][0];p.score+=S.prizes[v][1];party();
+    S.pick=v;S.phase='show';S.n++;S.msg=p.name+' abriu: '+S.prizes[v][0];p.score+=S.prizes[v][1];party();next(8000);
   }
   draw();
 }
@@ -234,7 +613,7 @@ draw();open();
 /* ---------- Celular (controle privado) ---------- */
 function startPhone(code){
 let pid=load('pr-pid');if(!pid){pid=Math.random().toString(36).slice(2);save('pr-pid',pid)}
-let writing=false, name, peer, conn, last=0, prev='', gen=0;
+let name, peer, conn, last=0, gen=0;
 app.innerHTML=`<form class="phone"><h1>PARTY ROOM</h1><input id="c" placeholder="Código da sala" maxlength="5" value="${esc(code)}" required autocapitalize="characters"><input id="nm" placeholder="Seu nome" maxlength="14" value="${esc(load('pr-name')||'')}" required><button>Entrar na sala</button></form>`;
 $('form').onsubmit=e=>{
   e.preventDefault();code=$('#c').value.trim().toUpperCase();name=$('#nm').value.trim();save('pr-name',name);
@@ -243,7 +622,7 @@ $('form').onsubmit=e=>{
   setInterval(()=>{if(conn&&conn.open)conn.send({t:'ping'});if(Date.now()-last>10000)connect()},3000);
 };
 function connect(){
-  const g=++gen;last=Date.now();prev='';
+  const g=++gen;last=Date.now();ui.reset();
   if(peer)peer.destroy();
   $('#net').textContent='Procurando a TV… confira o código se demorar.';
   peer=new Peer();
@@ -255,51 +634,65 @@ function connect(){
   });
   peer.on('error',()=>{if(g===gen)$('#net').textContent='TV não encontrada. Tentando de novo…'});
 }
-const send=(a,v)=>{if(conn&&conn.open){conn.send({t:'act',a,v});navigator.vibrate&&navigator.vibrate(30)}};
+const ui=phoneUI((a,v)=>{if(conn&&conn.open){conn.send({t:'act',a,v});navigator.vibrate&&navigator.vibrate(30)}}), render=ui.render;
+}
+
+function phoneUI(send){
+let writing=false, prev='';
 const btn=(label,a,v,cls='')=>`<button class="${cls}" data-a="${a}" data-v="${v??''}">${label}</button>`;
 function render(s){
   const key=JSON.stringify(s);if(key===prev)return;prev=key;
   const draft={};document.querySelectorAll('#ui input').forEach(i=>draft[i.id]=i.value);
-  let h=`<h2>${esc(s.name)} · ${s.score} pts</h2>`;
-  if(s.game==='quiz'){
-    if(s.phase==='ask')h+=`<p>${s.mine==null?'Escolha em segredo':'Resposta enviada'}</p>`+s.opts.map((o,i)=>btn('ABCD'[i]+'. '+esc(o),'answer',i,s.mine===i?'on':'alt')).join('');
-    else h+=`<h1>${s.right?ico('ok')+'Acertou!':ico('no')+'Não foi dessa vez'}</h1>`;
+  let h=`<div class="bar"><span>${esc(s.name)}${s.host?' (líder)':''}</span><span>${s.score} pts</span></div>`;
+  if(s.phase==='show'&&['quiz','vote','guess','reflex'].includes(s.game)){
+    const win=s.gain>0, t=win?{quiz:'Acertou!',vote:'Com a maioria!',guess:'Chegou mais perto!',reflex:'Mais rápido!'}[s.game]:s.mine==null?'Sem resposta':{quiz:'Errou!',vote:'Ficou na minoria',guess:'Passou longe',reflex:'Não foi dessa vez'}[s.game];
+    h+=`<div class="res ${win?'win':'lose'}"><i>${win?'✓':'✗'}</i><b>${t}</b>${win?`<p>+${s.gain} pontos</p>`:s.answer!=null?`<p>Resposta: ${esc(s.answer)}</p>`:''}${s.game==='quiz'&&s.streak>1?`<p>🔥 ${s.streak} seguidas</p>`:''}<p>Você está em ${s.pos}º lugar</p></div>`;
+    navigator.vibrate&&navigator.vibrate(win?[60,40,60]:250);
   }
+  if(s.lv&&(s.game==='quiz'||s.game==='guess'))h+=`<p>Nível: ${['','Fácil','Médio','Difícil'][s.lv]}</p>`;
+  if(s.game==='quiz'||s.game==='vote'){
+    if(s.q)h+=`<p>${esc(s.q)}</p>`;
+    if(s.phase==='ask')h+=`<p>${s.mine==null?'Escolha em segredo':'Resposta enviada'}</p>`+`<div class="pad kh ${s.mine==null?'':'done'}">`+s.opts.map((o,i)=>btn(esc(o),'answer',i,s.mine===i?'on':'')).join('')+'</div>';
+    
+  }
+  if(s.game==='guess')h+=s.phase==='ask'?`<p>${esc(s.q)}</p>`+(s.mine==null?'<input id="ans" type="number" inputmode="numeric" placeholder="Seu chute">'+btn('Enviar chute','text'):'<p>Chute enviado</p>'):'';
+  if(s.game==='reflex'&&s.phase==='ask')h+=s.phase==='ask'&&s.mine==null?'<p>Toque só quando a TV ficar verde.</p>'+btn('TOCAR','answer',1):`<p>${s.mine<0?'Cedo demais!':s.mine!=null?s.mine+' ms':'Veja a TV'}</p>`;
   if(s.game==='secret'&&s.phase==='ask')h+=`<p>${esc(s.q)}</p>`+(s.mine==null?'<input id="ans" maxlength="70" placeholder="Sua resposta secreta">'+btn('Enviar resposta','text'):'<p>Enviada</p>');
   if(s.game==='box')h+=s.turn&&s.phase==='ask'?'<p>Sua vez!</p>'+[0,1,2].map(i=>btn(ico('box')+'Caixa '+(i+1),'box',i)).join(''):'<p>Olhe para a TV</p>';
-  if(['lobby','dare'].includes(s.game))h+='<input id="dare" maxlength="90" placeholder="Escreva um desafio secreto">'+btn('Guardar desafio','addDare',null,'alt');
-  if(s.game==='lobby'){
-    h+=btn(writing?'Fechar':'Escrever pergunta','toggle',null,'alt')+`<p>${s.nq} pergunta(s) personalizada(s) salva(s)</p>`;
-    if(writing)h+=['Pergunta','Resposta certa','Errada 1','Errada 2','Errada 3'].map((t,i)=>`<input id="q${i}" maxlength="${i?40:120}" placeholder="${t}">`).join('')+btn('Salvar pergunta','addQ');
-  }
+  const dare='<input id="dare" maxlength="90" placeholder="Escreva um desafio secreto">'+btn('Guardar desafio','addDare',null,'alt');
+  if(s.game==='dare')h+=dare;
   if(s.host){
-    h+='<p>'+ico('crown')+'Você controla a festa</p>';
-    if(s.phase==='ask'&&(s.game==='quiz'||s.game==='secret'))h+=btn('Revelar na TV','reveal');
+    if(s.phase==='ask'&&['quiz','secret','vote','guess'].includes(s.game))h+=btn('Revelar na TV','reveal');
     if(s.game==='dare'&&s.phase==='ask')h+=btn('Cumpriu o desafio (+100)','done');
-    if(s.game!=='lobby')h+=btn('Próxima rodada','game',s.game==='quiz'?s.mode:s.game)+btn('Voltar ao menu','menu',null,'alt');
-    else h+=Object.entries(NAMES).filter(([k])=>k!=='mine'||s.nq).map(([k,n])=>btn(n,'game',k)).join('')+(s.nq?btn('Apagar minhas perguntas','clearQ',null,'alt'):'');
+    if(s.game!=='lobby')h+=btn('Pular para a próxima','game',s.mode)+btn('Voltar ao menu','menu',null,'alt');
+    else h+='<h3>Dificuldade (quiz, V ou F e chute)</h3><div class="menu">'+['Misturado','Fácil','Médio','Difícil'].map((t,i)=>btn(t,'level',i,s.level===i?'on':'alt')).join('')+'</div>'+GROUPS.map(([t,k])=>`<h3>${t}</h3><div class="menu">${k.filter(x=>x!=='mine'||s.nq).map(x=>btn(NAMES[x],'game',x,'alt')).join('')}</div>`).join('');
   }else if(s.game==='lobby')h+='<p>Aguarde o líder escolher a brincadeira.</p>';
+  if(s.game==='lobby'){
+    h+=`<details ${writing?'open':''}><summary>Criar perguntas e desafios</summary>${dare}<p>${s.nq} pergunta(s) salva(s)</p>`;
+    h+=['Pergunta','Resposta certa','Errada 1','Errada 2','Errada 3'].map((t,i)=>`<input id="q${i}" maxlength="${i?40:120}" placeholder="${t}">`).join('')+btn('Salvar pergunta','addQ')+(s.host&&s.nq?btn('Apagar minhas perguntas','clearQ',null,'alt'):'')+'</details>';
+  }
   const ui=$('#ui');ui.innerHTML=h;
+  const d=ui.querySelector('details');if(d)d.ontoggle=()=>writing=d.open;
   for(const id in draft){const i=$('#'+id);if(i)i.value=draft[id]}
   ui.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const a=b.dataset.a, v=b.dataset.v;
-    if(a==='toggle'){writing=!writing;prev='';return render(s)}
     if(a==='addQ'){const f=[0,1,2,3,4].map(i=>$('#q'+i)),vazio=f.find(i=>!i.value.trim());if(vazio)return vazio.focus();send(a,f.map(i=>i.value));f.forEach(i=>i.value='');return}
     if(a==='text'||a==='addDare'){const i=$(a==='text'?'#ans':'#dare');if(!i.value.trim())return i.focus();send(a==='text'?'answer':a,i.value);i.value=''}
     else send(a,a==='answer'||a==='box'?+v:v);
   });
 }
+return {render,reset:()=>{prev=''}};
 }
 
 /* ---------- Entrada ---------- */
-if(!window.Peer)app.innerHTML='<div class="phone"><h2>Sem conexão</h2><p>Não foi possível carregar a biblioteca. Verifique a internet e recarregue.</p></div>';
-else if(location.hash.length>1)startPhone(location.hash.slice(1).toUpperCase());
-else{
-  app.innerHTML='<div class="phone"><h1>PARTY ROOM</h1><p>Escolha o que este aparelho vai ser.</p><button id="tv">Esta é a TV</button><button id="ph" class="alt">Este é o controle</button></div>';
-  $('#tv').onclick=()=>{document.documentElement.requestFullscreen?.()?.catch(()=>{});startTV()};
-  $('#ph').onclick=()=>startPhone('');
-  $('#tv').focus();
-}
+const home=()=>{
+  app.innerHTML='<div class="phone"><h1>PARTY ROOM</h1><p>Escolha o que este aparelho vai ser.</p><button id="tv">Esta é a TV</button><button id="ph" class="alt">Este é o controle</button><p id="warn"></p></div>';
+  const need=f=>()=>window.Peer?f():$('#warn').textContent='Sem internet. Verifique a conexão e recarregue.';
+  $('#tv').onclick=need(()=>{document.documentElement.requestFullscreen?.()?.catch(()=>{});startTV()});
+  $('#ph').onclick=need(()=>startPhone(''));
+};
+if(location.hash.length>1&&window.Peer)startPhone(location.hash.slice(1).toUpperCase());
+else home();
 </script>
 </body>
 </html>
