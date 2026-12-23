@@ -74,6 +74,29 @@ details{background:#17123f;background:var(--card);border-radius:14px;padding:14p
 .box{display:flex;align-items:center;justify-content:center}
 .lobby>div>*,.rank>*{margin:1vmin auto}
 }
+/* animações da tela de apresentação: só transform e opacity (leves) */
+@keyframes tvSobe{from{opacity:0;transform:translateY(5vmin)}}
+@keyframes tvSalta{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}}
+@keyframes tvEsq{from{opacity:0;transform:translateX(-12vmin)}}
+@keyframes tvPulsa{50%{transform:scale(1.05)}}
+.tv .top{animation:tvSobe .5s backwards}
+.tv #stage>*,.lite .tv #stage>*{animation:tvSobe .5s backwards!important}
+.tv #stage>h2:first-child,.lite .tv #stage>h2:first-child{animation:tvSalta .55s backwards!important}
+.tv #stage>h1,.lite .tv #stage>h1{animation:tvSalta .6s .15s backwards,tvPulsa 1.6s 1s ease-in-out infinite!important}
+.tv #stage>#time{animation:tvPulsa 1s ease-in-out infinite!important}
+.tv #stage>.bartime{animation:drain linear forwards!important}
+.tv .lobby>div>*{animation:tvSobe .5s backwards}
+.tv .lobby>div>:nth-child(2){animation-delay:.12s}.tv .lobby>div>:nth-child(3){animation-delay:.24s}.tv .lobby>div>:nth-child(4){animation-delay:.36s}
+.tv .lobby .code{animation:tvPulsa 2.4s ease-in-out infinite}
+.tv .grid>*,.lite .tv .grid>*{animation:tvSalta .5s backwards!important}
+.tv .grid>:nth-child(2){animation-delay:.12s!important}.tv .grid>:nth-child(3){animation-delay:.24s!important}.tv .grid>:nth-child(4){animation-delay:.36s!important}
+.tv .grid>.ok,.lite .tv .grid>.ok{animation:tvSalta .5s backwards,tvPulsa 1.2s .6s ease-in-out 3!important}
+.tv .rank>div,.lite .tv .rank>div{animation:tvEsq .5s backwards!important}
+.tv .box:not(.open),.lite .tv .box:not(.open){animation:float 2s ease-in-out infinite!important}
+.tv .box:nth-child(2):not(.open){animation-delay:.3s!important}.tv .box:nth-child(3):not(.open){animation-delay:.6s!important}
+.tv .box.open,.lite .tv .box.open{animation:tvSalta .7s!important}
+.tv .players .got{animation:tvSalta .4s}
+@media(prefers-reduced-motion:reduce){.tv *{animation:none!important}.tv .bartime{animation:drain linear forwards!important}}
 </style>
 </head>
 <body>
