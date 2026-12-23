@@ -125,7 +125,7 @@ w.PR_load=function(urls,name,done){
     var s=d.createElement('script'),fim=false,t;
     function prox(){if(fim)return;fim=true;clearTimeout(t);tentar()}
     s.onload=s.onerror=prox;t=setTimeout(prox,12000);
-    s.src=urls[i++];d.head.appendChild(s);
+    s.src=urls[i++];w.PR_lib=(s.src.match(/1\.\d\.\d/)||[''])[0];d.head.appendChild(s);
   })();
 };
 })(window,document);
@@ -546,7 +546,7 @@ function startTV() {
     }
     function open() {
         var peer = new Peer(PRE + code);
-        peer.on('open', function () { return $('#net').textContent = 'Sala no ar'; });
+        peer.on('open', function () { return $('#net').textContent = 'Sala no ar (v' + window.PR_lib + ')'; });
         peer.on('connection', function (c) {
             var p;
             c.on('data', function (m) {
@@ -606,7 +606,7 @@ function startPhone(code) {
         app.innerHTML = '<div class="phone"><p id="net"></p><div id="ui" class="phone"></div></div>';
         connect();
         setInterval(function () { if (conn && conn.open)
-            conn.send({ t: 'ping' }); if (Date.now() - last > 10000)
+            conn.send({ t: 'ping' }); if (Date.now() - last > (conn && conn.open ? 10000 : 30000))
             connect(); }, 3000);
     };
     function connect() {
@@ -615,9 +615,10 @@ function startPhone(code) {
         ui.reset();
         if (peer)
             peer.destroy();
-        $('#net').textContent = 'Procurando a TV… confira o código se demorar.';
+        $('#net').textContent = 'Conectando ao servidor… (v' + window.PR_lib + ')';
         peer = new Peer();
         peer.on('open', function () {
+            $('#net').textContent = 'Procurando a TV… (v' + window.PR_lib + ')';
             conn = peer.connect(PRE + code, { reliable: true });
             conn.on('open', function () { return conn.send({ t: 'join', pid: pid, name: name }); });
             conn.on('data', function (v) { if (g !== gen)
@@ -628,7 +629,7 @@ function startPhone(code) {
             } });
         });
         peer.on('error', function () { if (g === gen)
-            $('#net').textContent = 'TV não encontrada. Tentando de novo…'; });
+            $('#net').textContent = 'Falha na conexão: ' + (arguments[0] && arguments[0].type) + '. Tentando de novo…'; });
     }
     var ui = phoneUI(function (a, v) { if (conn && conn.open) {
         conn.send({ t: 'act', a: a, v: v });
@@ -741,7 +742,7 @@ var home = function () {
 };
 var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
 var OLD = [CDN + 'peerjs/1.4.7/peerjs.min.js', 'https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js', CDN + 'peerjs/1.3.2/peerjs.min.js'];
-var PEER = window.PR_LEGACY ? OLD : [CDN + 'peerjs/1.5.4/peerjs.min.js'].concat(OLD);
+var PEER = OLD; // TV e celular usam a MESMA versão
 var joining = location.hash.length > 1;
 if (!joining) {
     home();
