@@ -97,6 +97,24 @@ details{background:#17123f;background:var(--card);border-radius:14px;padding:14p
 .tv .box.open,.lite .tv .box.open{animation:tvSalta .7s!important}
 .tv .players .got{animation:tvSalta .4s}
 @media(prefers-reduced-motion:reduce){.tv *{animation:none!important}.tv .bartime{animation:drain linear forwards!important}}
+/* controle do jogador */
+.phone .phone{padding:0;margin:0;max-width:none}
+#net:empty{display:none}
+.ctl .bar{border-radius:30px;padding:10px 16px;background:#17123f;font-weight:800}
+.ctl h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;opacity:.6;margin:6px 0 0;text-align:left}
+.ctl .menu button{min-height:64px}
+.ctl button{transition:transform .1s}.ctl button:active{transform:scale(.94)}
+.ctl button.go{min-height:64px;font-size:1.2rem}
+.ctl .tools{display:flex;justify-content:space-between}
+.ctl .tools button{width:48%;padding:11px;font-size:.9rem;opacity:.8}
+.ctl details{background:transparent;padding:6px}summary{list-style:none}
+.ctl .wait{font-size:1.2rem;padding:28px 0;animation:pulsa 1.8s ease-in-out infinite}
+.ctl.novo>*,.ctl.novo .pad>*,.ctl.novo .menu>*{animation:entra .35s backwards}
+.ctl.novo .pad>:nth-child(2),.ctl.novo .menu>:nth-child(2){animation-delay:.06s}
+.ctl.novo .pad>:nth-child(3),.ctl.novo .menu>:nth-child(3){animation-delay:.12s}
+.ctl.novo .pad>:nth-child(4),.ctl.novo .menu>:nth-child(4){animation-delay:.18s}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+@keyframes pulsa{50%{opacity:.5}}
 </style>
 </head>
 <body>
@@ -666,14 +684,14 @@ function startPhone(code) {
         ui.reset();
         if (peer)
             peer.destroy();
-        $('#net').textContent = 'Conectando ao servidor… (v' + window.PR_lib + ')';
+        $('#net').textContent = 'Conectando…';
         peer = new Peer();
         peer.on('open', function () {
-            $('#net').textContent = 'Procurando a TV… (v' + window.PR_lib + ')';
+            $('#net').textContent = 'Procurando a TV…';
             conn = peer.connect(PRE + code, { reliable: true });
             conn.on('open', function () { return conn.send({ t: 'join', pid: pid, name: name }); });
             conn.on('data', function (v) { if (g !== gen)
-                return; last = Date.now(); $('#net').textContent = 'Conectado à sala ' + code; render(v); });
+                return; last = Date.now(); $('#net').textContent = ''; render(v); });
             conn.on('close', function () { if (g === gen) {
                 last = 0;
                 $('#net').textContent = 'Reconectando…';
@@ -688,7 +706,7 @@ function startPhone(code) {
     } }), render = ui.render;
 }
 function phoneUI(send) {
-    var writing = false, prev = '';
+    var writing = false, prev = '', tela = '';
     var btn = function (label, a, v, cls) {
         if (cls === void 0) { cls = ''; }
         return "<button class=\"".concat(cls, "\" data-a=\"").concat(a, "\" data-v=\"").concat(v !== null && v !== void 0 ? v : '', "\">").concat(label, "</button>");
@@ -700,7 +718,7 @@ function phoneUI(send) {
         prev = key;
         var draft = {};
         document.querySelectorAll('#ui input').forEach(function (i) { return draft[i.id] = i.value; });
-        var h = "<div class=\"bar\"><span>".concat(esc(s.name)).concat(s.host ? ' (líder)' : '', "</span><span>").concat(s.score, " pts</span></div>");
+        var h = "<div class=\"bar\"><span>".concat(s.host ? '👑 ' : '').concat(esc(s.name), "</span><span>").concat(s.score, " pts</span></div>");
         if (s.phase === 'show' && ['quiz', 'vote', 'guess', 'reflex'].includes(s.game)) {
             var win = s.gain > 0, t = win ? { quiz: 'Acertou!', vote: 'Com a maioria!', guess: 'Chegou mais perto!', reflex: 'Mais rápido!' }[s.game] : s.mine == null ? 'Sem resposta' : { quiz: 'Errou!', vote: 'Ficou na minoria', guess: 'Passou longe', reflex: 'Não foi dessa vez' }[s.game];
             h += "<div class=\"res ".concat(win ? 'win' : 'lose', "\"><i>").concat(win ? '✓' : '✗', "</i><b>").concat(t, "</b>").concat(win ? "<p>+".concat(s.gain, " pontos</p>") : s.answer != null ? "<p>Resposta: ".concat(esc(s.answer), "</p>") : '').concat(s.game === 'quiz' && s.streak > 1 ? "<p>\uD83D\uDD25 ".concat(s.streak, " seguidas</p>") : '', "<p>Voc\u00EA est\u00E1 em ").concat(s.pos, "\u00BA lugar</p></div>");
@@ -710,7 +728,7 @@ function phoneUI(send) {
             if (s.q)
                 h += "<p>".concat(esc(s.q), "</p>");
             if (s.phase === 'ask')
-                h += "<p>".concat(s.mine == null ? 'Escolha em segredo' : 'Resposta enviada', "</p>") + "<div class=\"pad kh ".concat(s.mine == null ? '' : 'done', "\">") + s.opts.map(function (o, i) { return btn(esc(o), 'answer', i, s.mine === i ? 'on' : ''); }).join('') + '</div>';
+                h += "<p>".concat(s.mine == null ? '' : 'Enviada ✓', "</p>") + "<div class=\"pad kh ".concat(s.mine == null ? '' : 'done', "\">") + s.opts.map(function (o, i) { return btn(esc(o), 'answer', i, s.mine === i ? 'on' : ''); }).join('') + '</div>';
         }
         if (s.game === 'guess')
             h += s.phase === 'ask' ? "<p>".concat(esc(s.q), "</p>") + (s.mine == null ? '<input id="ans" type="number" inputmode="numeric" placeholder="Seu chute">' + btn('Enviar chute', 'text') : '<p>Chute enviado</p>') : '';
@@ -719,17 +737,17 @@ function phoneUI(send) {
         if (s.game === 'secret' && s.phase === 'ask')
             h += "<p>".concat(esc(s.q), "</p>") + (s.mine == null ? '<input id="ans" maxlength="70" placeholder="Sua resposta secreta">' + btn('Enviar resposta', 'text') : '<p>Enviada</p>');
         if (s.game === 'box')
-            h += s.turn && s.phase === 'ask' ? '<p>Sua vez!</p>' + [0, 1, 2].map(function (i) { return btn(ico('box') + 'Caixa ' + (i + 1), 'box', i); }).join('') : '<p>Olhe para a TV</p>';
+            h += s.turn && s.phase === 'ask' ? '<p>Sua vez!</p>' + [0, 1, 2].map(function (i) { return btn(ico('box') + 'Caixa ' + (i + 1), 'box', i); }).join('') : '<p class="wait">👀 Olhe para a TV</p>';
         var dare = '<input id="dare" maxlength="90" placeholder="Escreva um desafio secreto">' + btn('Guardar desafio', 'addDare', null, 'alt');
         if (s.game === 'dare')
             h += dare;
         if (s.host) {
             if (s.phase === 'ask' && ['quiz', 'secret', 'vote', 'guess'].includes(s.game))
-                h += btn('Revelar na TV', 'reveal');
+                h += btn('Revelar na TV', 'reveal', null, 'go');
             if (s.game === 'dare' && s.phase === 'ask')
                 h += btn('Cumpriu o desafio (+100)', 'done');
             if (s.game !== 'lobby')
-                h += btn('Pular para a próxima', 'game', s.mode) + btn('Voltar ao menu', 'menu', null, 'alt');
+                h += '<div class="tools">' + btn('⏭ Pular', 'game', s.mode, 'alt') + btn('☰ Menu', 'menu', null, 'alt') + '</div>';
             else
                 h += GROUPS.map(function (_a) {
                     var _b = __read(_a, 2), t = _b[0], k = _b[1];
@@ -737,12 +755,15 @@ function phoneUI(send) {
                 }).join('');
         }
         else if (s.game === 'lobby')
-            h += '<p>Aguarde o líder escolher a brincadeira.</p>';
+            h += '<p class="wait">⏳ O líder está escolhendo</p>';
         if (s.game === 'lobby') {
-            h += "<details ".concat(writing ? 'open' : '', "><summary>Criar perguntas e desafios</summary>").concat(dare, "<p>").concat(s.nq, " pergunta(s) salva(s)</p>");
+            h += "<details ".concat(writing ? 'open' : '', "><summary>✏️ Criar perguntas</summary>").concat(dare, "<p>").concat(s.nq, " pergunta(s) salva(s)</p>");
             h += ['Pergunta', 'Resposta certa', 'Errada 1', 'Errada 2', 'Errada 3'].map(function (t, i) { return "<input id=\"q".concat(i, "\" maxlength=\"").concat(i ? 40 : 120, "\" placeholder=\"").concat(t, "\">"); }).join('') + btn('Salvar pergunta', 'addQ') + (s.host && s.nq ? btn('Apagar minhas perguntas', 'clearQ', null, 'alt') : '') + '</details>';
         }
         var ui = $('#ui');
+        var nova = [s.game, s.phase, s.q].join('|');
+        ui.className = 'phone ctl' + (nova !== tela ? ' novo' : '');
+        tela = nova;
         ui.innerHTML = h;
         var d = ui.querySelector('details');
         if (d)
